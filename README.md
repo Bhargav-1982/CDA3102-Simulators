@@ -14,6 +14,7 @@ There is nothing to install. Open a link and start. Google Chrome is the preferr
 | Single-Cycle MIPS Datapath Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Datapath_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Datapath_Simulator/Single_Cycle_MIPS_Datapath_Simulator_User_Guide.pdf) |
 | Single-Cycle MIPS Control Unit Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Control_Unit_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Control_Unit_Simulator/Single_Cycle_MIPS_Control_Unit_Simulator_User_Guide.pdf) |
 | Five-Stage MIPS Pipeline Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Five_Stage_MIPS_Pipeline_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Five_Stage_MIPS_Pipeline_Simulator/Five_Stage_MIPS_Pipeline_Simulator_User_Guide.pdf) |
+| Cache Design Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Cache_Design_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Cache_Design_Simulator/Cache_Design_Simulator_User_Guide.pdf) |
 
 ## Copyright
 
