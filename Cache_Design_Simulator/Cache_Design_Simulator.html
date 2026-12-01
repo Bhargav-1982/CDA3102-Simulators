@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cache Design Simulator</title>
+<style>
+@font-face{font-family:'CDS Mono';font-weight:400;font-style:normal;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'CDS Zero';font-weight:400;font-style:normal;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0030}
+@font-face{font-family:'CDS Mono';font-weight:700;font-style:normal;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:'CDS Zero';font-weight:700;font-style:normal;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0030}
+:root{--key:#1F4E9A;--code:#0A2F7A;--cmt:#1E7B24;--acc:#D9762B;--act:#C45F12;--accdark:#8a3d05;--accbg:#FBE9DA;--ink:#1d2430;--mut:#4f5867;--line:#c3c9d2;--soft:#f3f5f8;--yellow:#f2c14e;
+ --left:15.5rem;--right:25rem;--rh:1.5rem;
+ --ui:"CDS Zero","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"CDS Mono",Consolas,Menlo,"DejaVu Sans Mono","Courier New",monospace}
+*{box-sizing:border-box}
+/* one unit (1rem) for the whole page: it grows with the window, from a small laptop to a 4K screen */
+html{font-size:clamp(13px,min(1.02vw,1.75vh),36px)}
+html.focus{font-size:clamp(13px,min(1.1vw,1.9vh),40px)}
+html,body{margin:0;height:100%}
+body{background:#ffffff;color:var(--ink);font-family:var(--ui);font-variant-numeric:slashed-zero;font-size:1rem;padding:.35rem .7rem .15rem;display:flex;flex-direction:column;gap:.35rem;overflow:hidden}
+[hidden]{display:none !important}
+.mono,code,kbd{font-family:var(--mono)}
+svg text{font-family:var(--ui)} svg text.mono,svg .mono{font-family:var(--mono)}
+h1{font-size:1.05rem;margin:0;white-space:nowrap}
+h2{font-size:.88rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0;white-space:nowrap}
+h3{font-size:.95rem;margin:0 0 .25rem}
+.note{color:var(--mut);font-size:.88rem;margin:.25rem 0 0;line-height:1.3}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+button{background:#fff;border:1px solid #8b93a0;border-radius:.4rem;padding:.16rem .55rem;cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--act)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #1a3fb0;outline-offset:1px}
+button.primary{background:#B3550E;border-color:var(--accdark);color:#fff;font-weight:700}
+button.primary.show{background:#f2c14e;border:2px dashed #3d3000;color:#111;text-shadow:none}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:.35rem;font-size:.9rem;flex:none;position:relative;z-index:5}
+.tsel{padding:.14rem .15rem;border:1.5px solid #222;border-radius:.4rem;background:#fff;font-weight:700;min-width:0}
+#preset{width:19.6rem;flex:0 1 19.6rem;min-width:6.4rem;text-overflow:ellipsis}
+#selBlocks{width:6.6rem;flex:none}#selBsize{width:16.6rem;flex:none}
+.grp{display:inline-flex;align-items:center;gap:.25rem}
+.seg{display:inline-flex;border:1.5px solid #222;border-radius:1.1rem;overflow:hidden;flex:none}
+.seg button{border:0;border-radius:0;padding:.16rem .32rem;background:#fff}
+.seg button + button{border-left:1.5px solid #222}
+.seg button[aria-pressed="true"]{background:#111;color:#fff;font-weight:700}
+.seg button:focus-visible{outline:3px solid #1a3fb0;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff}
+/* a choice that cannot be used now: gray, struck, dashed; its tooltip and a message say why */
+.seg button[aria-disabled="true"]{color:#5f6672;background:repeating-linear-gradient(135deg,#eceef1 0 .3rem,#fff 0 .6rem);text-decoration:line-through;cursor:not-allowed}
+.polWrap{position:relative}
+#btnPol{border:1.5px solid #222;font-weight:700}
+#btnPol[aria-expanded="true"]{background:#111;color:#fff}
+/* an advanced policy is in use: the button says so in words and gets a dashed double frame */
+#btnPol.advOn{border:2.5px dashed #111;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111}
+.advT{border:0;background:none;padding:0;font-weight:700;width:100%;text-align:left;white-space:normal}
+.advT .advN{font-weight:400;color:#333}
+.advT.inuse .advN{font-weight:700;color:#111}
+.polMenu .adv .pg{margin-top:.4rem;padding-top:.35rem;border-top:1px dashed var(--line)}
+.advBox{border:1px solid var(--line);border-radius:.35rem;padding:.12rem .35rem;margin:.2rem 0;background:#fafbfc}
+b.lead,.lead{color:#111;font-weight:800}
+.pn b.lead{color:#111}
+.polMenu{position:absolute;top:calc(100% + .3rem);left:0;width:27rem;max-width:calc(100vw - 12px);background:#fff;border:2px solid #111;border-radius:.5rem;padding:.5rem .65rem;box-shadow:0 6px 18px rgba(0,0,0,.28);font-size:.93rem}
+.polMenu .pg + .pg{margin-top:.5rem;padding-top:.45rem;border-top:1px solid var(--line)}
+.polMenu .pl{display:inline-block;width:6.6rem;font-weight:700}
+.polMenu .pn{margin:.25rem 0 0;color:#333;font-size:.88rem;line-height:1.3}
+.hidebtn{margin-left:auto;min-width:9.6rem;justify-content:center;flex:none;display:inline-flex;align-items:center;gap:.4rem;background:#1d1d1d;color:var(--yellow);font-weight:800;padding:.2rem .7rem;border-radius:.5rem;border:2px solid var(--yellow);border-bottom-width:4px}
+.hidebtn:hover:not(:disabled){background:#000;border-color:var(--yellow)}
+.hidebtn[aria-pressed="true"]{background:var(--yellow);color:#1d1d1d;border-color:#1d1d1d}
+.eye{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.eye .slash{display:none}.hidebtn[aria-pressed="true"] .eye .slash{display:inline}
+
+/* ---------- row 2: CPU -> cache -> DRAM strip, cache size ---------- */
+.row2{display:flex;gap:.6rem;align-items:center;flex:none;min-width:0}
+.strip{min-height:2.3rem;display:flex;align-items:center;gap:.3rem;border:1px solid var(--line);border-radius:.5rem;padding:.16rem .45rem;font-size:.9rem;white-space:nowrap;min-width:0;flex:0 1 auto;overflow:hidden}
+.strip .box{border:2px solid #222;border-radius:.35rem;padding:.02rem .4rem;font-weight:700;background:#fff;flex:none}
+.strip .box small{font-weight:400;font-size:.95em;font-family:var(--mono)}
+.strip .box.on{border-color:var(--act);border-width:3px;background:var(--accbg)}
+.strip .box.q{border-style:dashed;background:#fff8d6}
+/* arrows of the strip: label, shaft and a polygon head. Direction is given by the head and by the lane, never by color alone */
+.a2{display:inline-flex;align-items:center;gap:.25rem;font-size:.85rem;line-height:1.05;color:#333;flex:none}
+.a2.from{flex-direction:row-reverse}
+.a2 .ln{display:inline-flex;align-items:center;min-width:1.9rem;flex:1 0 1.9rem}
+.a2 .sh{flex:1;height:0;border-top:1.6px dashed #7b8088}
+.a2 .hd{width:.62rem;height:.7rem;flex:none;fill:#7b8088}
+.a2.on{color:#111;font-weight:700}.a2.on .sh{border-top:3.2px solid var(--act)}.a2.on .hd{fill:var(--act);width:.72rem;height:.8rem}
+.a2.q .sh{border-top:2px solid #444}.a2.q .hd{fill:#444}
+.a2.top{flex-direction:column;align-items:stretch;gap:.05rem;text-align:center}
+.a2.top .ln{flex:none}
+.lanes{display:inline-flex;flex-direction:column;justify-content:center;gap:.08rem;flex:none}
+.lane{display:flex;gap:.5rem;align-items:center}
+.lane .a2{flex:1 0 auto}
+.geo{margin-left:auto;font-size:.9rem;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.geo.msg{flex:none;max-width:60%;color:#111;font-weight:700;border:2px dashed #111;border-radius:.4rem;padding:0 .4rem;background:#fff8d6}
+
+/* ---------- three columns ---------- */
+.main{flex:1;display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);gap:.5rem;min-height:0}
+.side,.center{display:flex;flex-direction:column;gap:.4rem;min-height:0;min-width:0}
+.panel{border:1px solid var(--line);border-radius:.5rem;background:#fff;padding:.3rem .5rem;min-height:0;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.ph button{font-size:.88rem;padding:.05rem .5rem}
+
+/* ---------- accesses (left) ---------- */
+.accPanel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#listing{flex:1;display:flex;flex-direction:column;min-height:0}
+/* Code box above the access list: the program that makes the list. Lines wrap, nothing is cut */
+.codeBox{flex:none;border:1px solid var(--line);border-radius:.3rem;background:var(--soft);padding:.12rem .3rem .16rem;margin-bottom:.25rem;font-size:.85rem;line-height:1.22}
+.codeBox[hidden]{display:none}
+.codeH{display:block;font-size:.85rem;font-weight:700;color:#333;letter-spacing:.02em}
+.codeBox code{display:block;font-family:var(--mono);color:var(--code)}
+.codeBox .cl{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:1.1em;text-indent:-1.1em}
+/* code = dark blue and upright, comment = green and italic: italic is the cue that does not depend on hue, and the two differ in lightness */
+.codeBox .cc{color:var(--code);font-style:normal}
+.codeBox .cm{color:var(--cmt);font-style:italic}
+.alist{flex:1;min-height:3rem;overflow-y:auto;overflow-x:hidden;position:relative;font-family:var(--mono);font-size:.93rem}
+.vpad{position:relative;width:100%}
+.vwin{position:absolute;left:0;right:0;top:0}
+.arow{display:flex}
+.alist .al{display:flex;align-items:center;gap:.35rem;height:var(--rh);padding:0 .2rem;border-radius:.25rem;white-space:nowrap;cursor:pointer;overflow:hidden}
+.alist .al:hover{background:var(--soft)}
+.alist .n{color:#4f5867;width:2.9rem;text-align:right;font-size:.88rem;flex:none}
+.bp,.bpDot{width:.72rem;height:.72rem;border:1.5px solid #5f6672;border-radius:50%;display:inline-block;flex:none;background:#fff;padding:0;vertical-align:-.05rem}
+.bp[aria-pressed="true"]{background:#111;border-color:#111;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #111}
+.alist .cur{background:var(--accbg);font-weight:700;box-shadow:inset 4px 0 0 var(--act);outline:1.5px solid var(--act);outline-offset:-1.5px}
+.alist .fut{color:#5f6672;font-style:italic}
+#alist .tx{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.alist .lb{color:#4f5867;font-family:var(--ui);font-size:.88rem;font-style:normal;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.alist .hx{color:#4f5867;font-weight:400}
+#editor{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;gap:.25rem}
+.edwrap{display:flex;border:1.5px solid #5f6672;border-radius:.3rem;min-height:7rem;flex:1 1 9rem;overflow:hidden}
+.gutter{width:2.4rem;flex:none;overflow:hidden;background:var(--soft);border-right:1px solid var(--line);font-family:var(--mono);font-size:.93rem;line-height:1.4;text-align:right;color:#4f5867;padding:.2rem .2rem 0 0;white-space:pre}
+.gutter .bad{background:#111;color:#fff;font-weight:700;display:inline-block;width:100%}
+#code{flex:1;min-width:0;border:0;resize:none;font-family:var(--mono);font-size:.93rem;line-height:1.4;padding:.2rem .3rem;outline-offset:-3px;white-space:pre;overflow:auto}
+#edMsg,#bMsg,#amatMsg{font-size:.88rem;line-height:1.3}
+.err{border-left:5px solid #111;background:#fff3c4;padding:.1rem .35rem;margin:.12rem 0;color:#111}
+.err b{font-family:var(--mono)}
+.err.link{cursor:pointer}
+#edMsg{max-height:6.5rem;overflow-y:auto;flex:none}
+.okmsg{color:#222;padding:.1rem 0}
+.row{display:flex;gap:.4rem;flex:none}
+.builder{border:1px solid var(--line);border-radius:.4rem;padding:.2rem .4rem;background:var(--soft);flex:none}
+.bToggle{font-weight:700;border:0;background:none;padding:0;width:100%;text-align:left}
+.bf{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin:.16rem 0;font-size:.9rem}
+.bf input,.bf select{width:7.2rem;font-family:var(--mono);border:1px solid #5f6672;border-radius:.25rem;padding:0 .25rem;background:#fff}
+.bf select{font-family:var(--ui);width:9.4rem}
+input.bad{border:2.5px dashed #111 !important;background:#fff3c4}
+
+/* ---------- view panel ---------- */
+.viewPanel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.vh{display:flex;align-items:center;gap:.6rem;flex:none;margin-bottom:.25rem}
+.vtabs{display:flex;gap:2px;flex:none}
+.vtabs button{font-weight:700;color:#333;border-radius:.4rem;padding:.08rem .6rem}
+.vtabs button[aria-selected="true"]{color:#fff;background:#111;border-color:#111}
+.vcap{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.focusBtn{font-weight:700;background:#111;color:#fff;border-radius:1rem;border-color:#111;padding:.05rem .65rem;flex:none}
+.views{flex:1;display:flex;gap:.6rem;min-height:0}
+.view{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:.25rem}
+.fbar{display:flex;align-items:stretch;gap:.4rem;flex:none;font-size:.9rem}
+.fbar .cap{white-space:nowrap;align-self:center;display:flex;flex-direction:column;line-height:1.2}
+.fbar .cap b{font-family:var(--mono)}
+.fld{display:flex;flex:0 1 auto;min-width:0}
+.tkey{margin-left:auto;align-self:center;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:.05rem}
+.tkey .vd{font-size:.85rem;color:#222;white-space:nowrap}
+.fld div{border:2px solid #222;margin-right:-2px;text-align:center;padding:.02rem .5rem;line-height:1.2;background:#fff;white-space:nowrap;display:flex;flex-direction:column;flex:1 1 auto}
+.fld div b{font-family:var(--mono)}
+.fld div small{font-size:.96em;color:#333}
+.fld .st{border-style:dashed}.fld .of{border-style:dotted}
+.tscroll{flex:1;min-height:0;overflow:auto}
+table{border-collapse:collapse}
+.ct{width:100%;height:100%;font-size:.9rem;table-layout:auto}
+.ct.tall{height:auto}
+.ct th,.ct td{border:1px solid #9aa2ad;text-align:center;padding:0 .2rem;white-space:nowrap;line-height:1.15}
+.ct td.l,.ct th.rph{white-space:normal}.nw{white-space:nowrap}
+.ct tr{height:1.12rem}
+.ct thead th{background:var(--soft);font-weight:700;position:sticky;top:0;z-index:1;box-shadow:0 1px 0 #9aa2ad}
+.ct thead tr.h2 th{top:1.12rem;font-weight:600}
+.ct td.m{font-family:var(--mono)}
+.ct td.l{text-align:left}
+.ct td.setn{font-weight:700}
+/* the Set (or Way) column stays in view when a wide table scrolls sideways */
+.ct td.setn,.ct thead th:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:inset -2px 0 0 #222}
+.ct thead th:first-child{z-index:3;background:var(--soft);box-shadow:inset -2px 0 0 #222,0 1px 0 #9aa2ad}
+.ct thead tr.h2 th:first-child{position:sticky;left:auto;z-index:1;box-shadow:0 1px 0 #9aa2ad}
+.ct tr.sel td.setn{background:var(--accbg)}
+.ct td.l.chg,.ct td.rp.chg{padding:.22rem .45rem}.ct td.cw{padding-left:.5rem;padding-right:.5rem}
+.cmp .fr{white-space:nowrap}.cmp .eqs{margin-right:.08em}
+/* a fraction of a long list (1,000 accesses or more) uses the narrower text font so that five columns still fit */
+.cmp .fr.big{font-family:var(--ui)}
+.cmp td{line-height:1.15}
+.ct tr.sel td{border-top:3px solid #111;border-bottom:3px solid #111;font-weight:700}
+.ct tr.sel td:first-child{border-left:3px solid #111}.ct tr.sel td:last-child{border-right:3px solid #111}
+.ct td.gap{color:#4f5867;font-style:italic;background:#fafbfc;text-align:left;padding-left:.6rem}
+.ct td.emp{color:#4f5867;font-style:italic}
+.ct td.chg{outline:2.5px dashed var(--act);outline-offset:-3px;background:var(--accbg)}
+.ct td.hitw{outline:3px solid var(--act);outline-offset:-3px;background:var(--accbg)}
+.ct .was{font-weight:400;color:#222;font-family:var(--ui)}
+.ct .lb{font-family:var(--ui);color:#333;font-weight:400}
+.ct td.wsep,.ct th.wsep{border-left:2.5px solid #222}
+.ct td.rp{white-space:normal;line-height:1.2;min-width:6.5rem}
+/* a table that scrolls sideways anyway gets a wide last column, so its rows stay low */
+.ct.wide td.rp{min-width:19rem}
+.hwscroll{flex:1;min-height:0;display:flex}
+.sv{flex:1;min-height:0;min-width:0;display:flex}
+.sv svg{flex:1;min-height:0;width:100%;height:100%;display:block}
+.sv svg text.wl{paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+.eq{font-size:.88rem;background:var(--soft);border-radius:.3rem;padding:.08rem .4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;line-height:1.3}
+.eq .n2{color:#333}
+
+/* ---------- trace ---------- */
+.tracePanel{flex:none;display:flex;flex-direction:column}
+.key{display:flex;gap:.7rem;font-size:.85rem;color:#222;align-items:center;white-space:nowrap;overflow:hidden;min-width:0}
+.key i{display:inline-block;width:1.25rem;height:.8rem;vertical-align:-.1rem;margin-right:.22rem;font-style:normal;background:#fff}
+.trHead,.trRow{display:grid;font-size:.9rem;text-align:center}
+.trX{overflow-x:auto;overflow-y:hidden;flex:none}
+.trIn{min-width:100%}
+.trIn.tight .trHead span,.trIn.tight .trRow span{padding:0 .1rem}
+.trHead{font-weight:700;background:var(--soft);border:1px solid #9aa2ad;flex:none}
+.trHead span,.trRow span{padding:0 .25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-right:1px solid #9aa2ad;line-height:calc(var(--rh) - 2px)}
+.trHead span:last-child,.trRow span:last-child{border-right:0}
+.trScroll{height:calc(var(--rh)*var(--trn,3));overflow-y:auto;overflow-x:hidden;position:relative;border:1px solid #9aa2ad;border-top:0;flex:none}
+.trRow{height:var(--rh);border-bottom:1px solid #9aa2ad;font-family:var(--mono);cursor:default}
+.trRow .u{font-family:var(--ui)}
+.trRow.cur{font-weight:700;box-shadow:inset 0 3px 0 #111,inset 0 -3px 0 #111,inset 4px 0 0 #111}
+.trEmpty{color:var(--mut);padding:.2rem .5rem;font-size:.9rem}
+.r-hit{box-shadow:inset 0 0 0 2.5px #111;font-weight:800}
+.r-cold{outline:2.5px dotted #111;outline-offset:-3px;font-weight:800}
+.r-conf{outline:2.5px dashed #111;outline-offset:-3px;background:repeating-linear-gradient(45deg,#dcdcdc 0 3px,#fff 3px 7px);font-weight:800}
+.r-cap{outline:5px double #111;outline-offset:-5px;font-weight:800}
+.r-byp{box-shadow:inset 6px 0 0 #111,inset -6px 0 0 #111;font-weight:800}
+.r-q{font-weight:800;color:#3d3000;background:#fff8d6;outline:2px solid #6b5500;outline-offset:-2px}
+.k-chg{outline:2.5px dashed var(--act);outline-offset:-2px;background:var(--accbg) !important}
+.k-hitw{outline:3px solid var(--act);outline-offset:-2px;background:var(--accbg) !important}
+.k-sel{box-shadow:inset 0 0 0 3px #111}
+
+/* ---------- controls, Now line ---------- */
+.controls{display:flex;gap:.35rem;align-items:center;flex:none;font-size:.95rem;min-width:0}
+.controls button{padding:.14rem .55rem}
+.spd,.goto{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap}
+.spd input{width:4.2rem;accent-color:#B3550E}
+.goto{margin-left:.5rem}
+.goto input{width:3.6rem;font-family:var(--mono);border:1px solid #5f6672;border-radius:.25rem;padding:0 .25rem}
+#goMsg{font-size:.88rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.now{border-left:5px solid var(--act);background:var(--accbg);border-radius:.4rem;padding:.2rem .6rem;font-size:.95rem;line-height:1.3;height:4.1rem;overflow-y:auto;flex:none}
+.now.q{border-left-color:#6b5500;border-left-style:double;border-left-width:7px;background:#fff8d6}
+
+/* ---------- right column ---------- */
+.cntPanel{flex:none}
+.kv{width:100%;font-size:.93rem}
+.kv td{border-bottom:1px solid #e3e6ea;padding:.02rem .2rem;line-height:1.3}
+.kv td.v{white-space:nowrap;text-align:right;font-family:var(--mono);font-weight:700}
+.kv tr.grp td{font-size:.85rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;border:none;padding-top:.2rem}
+.kv td.q{color:#3d3000;background:#fff8d6}
+.kv td small{color:var(--mut);font-size:.92em}
+.tabsPanel{flex:1;display:flex;flex-direction:column;overflow:hidden;padding-top:0}
+.tabs{display:flex;border-bottom:1.5px solid #9aa2ad;margin:0 -.5rem .3rem;padding:0 .35rem;flex:none}
+.tabs button{border:0;border-radius:0;padding:.22rem .55rem;font-weight:700;color:#3a424e;border-bottom:4px solid transparent;background:none}
+.tabs button[aria-selected="true"]{color:#111;border-bottom-color:#111;background:var(--soft)}
+.tabBody{flex:1;min-height:0;overflow-y:auto;font-size:.93rem;line-height:1.3;padding-right:.15rem}
+.step{margin:0 0 .3rem}
+.step b.t{display:block}
+.step .m,.work{font-family:var(--mono);font-size:.96em}
+.chip{display:inline-block;padding:.05rem .5rem;margin:.1rem 0;font-family:var(--ui)}
+.rules{margin:.2rem 0 0;padding-left:1.1rem}
+.rules li{margin:.12rem 0}
+.rules .mt{margin:.1rem 0 0;padding-left:1rem}
+/* key words inside a sentence: bold and dark blue (the bold carries the meaning, the color only supports it) */
+.now b,.tabBody b,.tip b,.caution b{color:var(--key);font-weight:800}
+.now b.lead,.tabBody b.lead,.tabBody b.t,.tabBody .work b,.tabBody h3{color:#111}
+.how{border:0;background:none;padding:0;color:#111;text-decoration:underline;font-size:.88rem}
+.howW{margin:.2rem 0 0}.howT{font-size:.88rem;color:#222;border-left:3px solid #9aa2ad;padding-left:.4rem;margin-top:.1rem}
+.cmp{width:100%;font-size:.88rem;table-layout:auto}
+.cmp th,.cmp td{border:1px solid #9aa2ad;padding:.04rem .16rem;text-align:center;white-space:nowrap}
+.cmp th{background:var(--soft);line-height:1.1;font-weight:700}
+.cmp th:first-child,.cmp td:first-child{text-align:left;white-space:normal;line-height:1.1}
+.cmp td{font-family:var(--mono)}
+.cmp td:first-child{font-family:var(--ui)}
+.cmp .cur{box-shadow:inset 0 0 0 2.5px #111;font-weight:700;background:var(--accbg)}
+.cmp tr.sep td{border-top:2.5px solid #222}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin:.16rem 0}
+.arow input{width:5.6rem;font-family:var(--mono);text-align:right;border:1px solid #5f6672;border-radius:.25rem;padding:0 .3rem}
+.arow .seg button{padding:.05rem .55rem}
+.work{background:var(--soft);border-radius:.3rem;padding:.2rem .4rem;margin:.25rem 0;line-height:1.4}
+.work b{font-size:1.05em}
+.tip{font-size:.88rem;color:#333;line-height:1.3;margin:.25rem 0 0}
+.caution{border:2px dashed #111;border-radius:.3rem;padding:.12rem .35rem;background:#fff8d6;font-size:.88rem;margin:.25rem 0 0;line-height:1.3}
+footer{display:flex;justify-content:center;gap:3rem;font-size:.85rem;color:var(--mut);flex:none;white-space:nowrap}
+
+/* ---------- more trace rows on taller windows ---------- */
+@media (min-height:720px){:root{--trn:4}}
+@media (min-height:900px){:root{--trn:5}}
+
+/* ---------- side by side on very wide windows ---------- */
+html.both .vtabs button{pointer-events:none}
+html.both .views{gap:1rem}
+html.both #viewTable{flex:0 0 45%}
+html.both #viewTable .fbar .cap,html.both #viewTable .fbar .fld{display:none}
+
+/* ---------- Focus: only the view, the step buttons and the Now line ---------- */
+html.focus .top,html.focus .row2,html.focus .side,html.focus .tracePanel,html.focus footer .keys{display:none}
+html.focus .main{grid-template-columns:minmax(0,1fr)}
+html.focus .goto,html.focus #btnGo,html.focus #goMsg{display:none}
+
+/* ---------- a tablet held sideways (1000 to 1099 px wide, 700 px or more high): two columns, no page scroll.
+   The view, the trace and the step buttons are on the left; the access list, the counters and the tabs on the right. ---------- */
+/* a desktop window narrower than 1280 px: the top bar may take a second row */
+@media (min-width:1100px) and (max-width:1279px){.top{flex-wrap:wrap;row-gap:.2rem}#preset{min-width:8rem}}
+@media (min-width:1000px) and (max-width:1099px) and (min-height:700px){
+  .main{grid-template-columns:minmax(0,1fr) var(--right);grid-template-rows:minmax(10.8rem,1.4fr) minmax(0,3fr)}
+  .center{grid-column:1;grid-row:1 / span 2}
+  .side.left{grid-column:2;grid-row:1}
+  .side.right{grid-column:2;grid-row:2}
+  .top{flex-wrap:wrap;row-gap:.25rem}
+  #listNote{display:none}
+  .controls{flex-wrap:wrap;row-gap:.25rem}
+  :root{--right:24rem}
+  .row2{flex-wrap:wrap;row-gap:.2rem}
+  .strip{flex:0 1 auto;max-width:100%;overflow:visible}
+  .geo{overflow:visible}
+  .vcap{white-space:normal;line-height:1.15}
+  .now{height:5.5rem}
+}
+
+/* ---------- narrow windows (tablets held upright, phones, very small laptops): one column, the page scrolls down ---------- */
+@media (max-width:999px),(max-width:1099px) and (max-height:699px){
+  html{font-size:14px}
+  html,body{height:auto}
+  body{overflow-x:hidden;overflow-y:auto;display:block}
+  body>*{margin-bottom:.45rem}
+  .top{flex-wrap:wrap}
+  .row2{flex-wrap:wrap}.strip{flex-wrap:wrap;white-space:normal}.geo{margin-left:0;white-space:normal}
+  .main{display:flex;flex-direction:column}
+  .center{order:1}.side.left{order:2}.side.right{order:3}
+  .alist{flex:none;height:14rem}
+  .accPanel{overflow:visible}
+  .tscroll{max-height:26rem;flex:none}.ct{height:auto}
+  .hwscroll{overflow-x:auto;flex:none}
+  .sv{flex:none;width:100%;min-width:760px;height:auto;aspect-ratio:1090/453}
+  .eq,.vcap{white-space:normal}
+  .vh{flex-wrap:wrap}
+  .controls{flex-wrap:wrap}
+  .now{height:auto;min-height:3rem}
+  .key{flex-wrap:wrap}
+  .tabBody{max-height:none;overflow:visible}
+  .tabsPanel{overflow:visible}
+  .focusBtn{display:none}
+  .seg{flex-wrap:wrap;border-radius:.6rem;flex:0 1 auto;max-width:100%}
+  .grp{flex-wrap:wrap}.hidebtn{margin-left:0}
+  footer{flex-wrap:wrap;white-space:normal;gap:.25rem 3rem}
+  .fbar{flex-wrap:wrap}
+  .trHead,.trRow{font-size:.82rem}
+  #paneCompare{overflow-x:auto}
+}
+
+.vcap.eqc{font-weight:400;font-size:.93rem}
+.vcap.eqc b{font-family:var(--mono);font-size:1.08em}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <h1>Cache Design Simulator</h1>
+  <select id="preset" class="tsel" title="Load an example: an access list with a cache that shows the idea" aria-label="Choose an example"></select>
+  <div class="seg" id="segOrg" role="group" aria-label="Cache organization"></div>
+  <span class="grp"><select id="selBlocks" class="tsel" aria-label="Number of blocks" title="Number of blocks in the cache"></select><select id="selBsize" class="tsel" aria-label="Block size" title="Block size in bytes (one word = 4 bytes)"></select></span>
+  <div class="polWrap" id="polWrap">
+    <button type="button" id="btnPol" aria-expanded="false" aria-controls="polMenu" title="Write policy. Advanced: replacement policy and store-miss policy"></button>
+    <div id="polMenu" class="polMenu" hidden>
+      <div class="pg"><span class="pl" id="plWrite">Write policy</span><div class="seg" id="segWrite" role="group" aria-labelledby="plWrite"></div><p class="pn" id="pnWrite"></p></div>
+      <div class="pg adv">
+        <button type="button" id="polAdvT" class="advT" aria-expanded="false" aria-controls="polAdv"><span id="polAdvA" aria-hidden="true">&#9656;</span> Advanced <span class="advN" id="polAdvN"></span></button>
+        <div id="polAdv" hidden>
+          <div class="pg"><span class="pl" id="plRepl">Replacement</span><div class="seg" id="segRepl" role="group" aria-labelledby="plRepl"></div><p class="pn" id="pnRepl"></p></div>
+          <div class="pg"><span class="pl" id="plAlloc">Store miss</span><div class="seg" id="segAlloc" role="group" aria-labelledby="plAlloc"></div><p class="pn" id="pnAlloc"></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="hidebtn" id="btnHide" aria-pressed="false" title="Hide the outputs of each new access so you can predict them first"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3.2"/><path class="slash" d="M3 3l18 18"/></svg><span id="hideTxt">Hide outputs</span></button>
+</header>
+<div class="row2" id="row2">
+  <div class="strip" id="strip"></div>
+  <div class="geo" id="geo" role="status"></div>
+</div>
+
+<div class="main" id="main">
+<div class="side left">
+  <div class="panel accPanel">
+    <div class="ph"><h2>Accesses</h2><button type="button" id="btnEdit" title="Type, paste or create your own access list">&#9998; Edit</button></div>
+    <div id="listing">
+      <div class="codeBox" id="codeBox" hidden><span class="codeH" title="A program that makes this access list (int = 4 bytes). Code is dark blue and upright; comments are green and italic. It is shown for the examples and for lists made by Create access list.">Code</span><code id="codeTxt"></code></div>
+      <div class="alist" id="alist" tabindex="0" aria-label="Access list. Click a line to run to it."></div>
+      <p class="note" id="listNote">Click a line: run to it. Click <span class="bpDot" aria-hidden="true"></span>: breakpoint for Play.</p>
+    </div>
+    <div id="editor" hidden>
+      <label for="code" class="note">One access per line: <b>load 0x40</b> or <b>store 64</b>. <b>#</b> starts a label.</label>
+      <div class="edwrap"><div class="gutter" id="gutter" aria-hidden="true"></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="edMsg"></textarea></div>
+      <div id="edMsg" role="alert"></div>
+      <div class="row"><button type="button" class="primary" id="btnRun">Run this list</button><button type="button" id="btnCancel">Cancel</button></div>
+      <div id="builder" class="builder">
+        <button type="button" id="bToggle" class="bToggle" aria-expanded="false" aria-controls="bBody"><span id="bArrow" aria-hidden="true">&#9656;</span> Create access list</button>
+        <div id="bBody" hidden>
+        <p class="note">Makes the accesses of a loop over arrays of words. It replaces the current list.</p>
+        <label class="bf">Pattern <select id="bKind"><option value="one">One array: A[i]</option><option value="three">C[i] = A[i] + B[i]</option></select></label>
+        <label class="bf" id="bOpRow">Operation <select id="bOp"><option value="load">load</option><option value="store">store</option></select></label>
+        <label class="bf">Start of A <input type="text" id="bA" value="0x1000" maxlength="14" spellcheck="false"></label>
+        <label class="bf" id="bBRow">Start of B <input type="text" id="bB" value="0x1100" maxlength="14" spellcheck="false"></label>
+        <label class="bf" id="bCRow">Start of C <input type="text" id="bC" value="0x1200" maxlength="14" spellcheck="false"></label>
+        <label class="bf">Elements <input type="text" inputmode="numeric" id="bN" value="8" maxlength="12"></label>
+        <label class="bf">Passes <input type="text" inputmode="numeric" id="bP" value="1" maxlength="12"></label>
+        <label class="bf" title="Step between elements: 1 = every word, 2 = every second word">Stride (elements) <input type="text" inputmode="numeric" id="bS" value="1" maxlength="12"></label>
+        <div id="bMsg" role="alert"></div>
+        <button type="button" id="btnBuild">Create access list</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="center" id="center">
+  <div class="panel viewPanel" id="viewPanel">
+    <div class="vh">
+      <div class="vtabs" role="tablist" aria-label="View"><button type="button" role="tab" id="tabTable" aria-controls="viewTable">Cache table</button><button type="button" role="tab" id="tabHw" aria-controls="viewHw">Lookup hardware</button></div>
+      <span class="vcap" id="vcap"></span>
+      <button type="button" class="focusBtn" id="btnFocus" aria-pressed="false" title="Enlarge the view to the whole window (Esc returns)">&#10530; Focus</button>
+    </div>
+    <div class="views" id="views">
+      <div class="view" id="viewTable" role="tabpanel">
+        <div class="fbar" id="fbar"></div>
+        <div class="tscroll" id="tscroll" tabindex="0" aria-label="Cache contents"></div>
+      </div>
+      <div class="view" id="viewHw" role="tabpanel" hidden>
+        <div class="hwscroll" id="hwscroll"><div class="sv" id="hwBox"></div></div>
+        <div class="eq" id="hwEq"></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel tracePanel" id="tracePanel">
+    <div class="ph"><h2>Access trace (so far)</h2><div class="key" id="key"></div></div>
+    <div class="trX" id="trX"><div class="trIn" id="trIn">
+      <div class="trHead" id="trHead"></div>
+      <div class="trScroll" id="trScroll" tabindex="0" aria-label="Access trace so far"></div>
+    </div></div>
+  </div>
+  <div class="controls" id="controls">
+    <button type="button" id="btnPrev" title="Go back one access (Left arrow)">&#9664; Previous</button>
+    <button type="button" class="primary" id="btnNext" title="Do the next access (Space or Right arrow)">Next access &#9654;</button>
+    <button type="button" id="btnPlay" title="Step automatically; stops at a breakpoint">&#9654; Play</button>
+    <label class="spd">Speed <input type="range" id="speed" min="0" max="4" step="1" value="2" aria-label="Play speed"></label>
+    <button type="button" id="btnEnd" title="Run all accesses (stops at a breakpoint)">Run to end</button>
+    <button type="button" id="btnReset" title="Back to the start, before the first access (R)">&#8634; Reset</button>
+    <label class="goto">Go to access <input type="text" inputmode="numeric" id="goN" maxlength="6" aria-describedby="goMsg"></label><button type="button" id="btnGo" disabled>Go</button>
+    <span id="goMsg" role="alert"></span>
+  </div>
+  <div class="now" id="now" aria-live="polite"></div>
+</div>
+
+<div class="side right">
+  <div class="panel cntPanel">
+    <div class="ph"><h2>Counters</h2><span class="note" id="cntNote"></span></div>
+    <div id="counters"></div>
+  </div>
+  <div class="panel tabsPanel">
+    <div class="tabs" role="tablist" aria-label="Details">
+      <button type="button" role="tab" data-t="access" id="tabAccess">This access</button><button type="button" role="tab" data-t="compare" id="tabCompare">Compare</button><button type="button" role="tab" data-t="amat" id="tabAmat">AMAT</button>
+    </div>
+    <div class="tabBody" id="paneAccess" tabindex="0"></div>
+    <div class="tabBody" id="paneCompare" tabindex="0" hidden></div>
+    <div class="tabBody" id="paneAmat" tabindex="0" hidden>
+      <h3 id="amatTitle"></h3>
+      <label class="arow">L1 hit time (cycles) <input type="text" inputmode="decimal" id="aHit" value="2" maxlength="12"></label>
+      <label class="arow">DRAM miss penalty (cycles) <input type="text" inputmode="decimal" id="aPen" value="100" maxlength="12"></label>
+      <div class="advBox">
+        <button type="button" id="amatAdvT" class="advT" aria-expanded="false" aria-controls="amatAdv"><span id="amatAdvA" aria-hidden="true">&#9656;</span> Advanced <span class="advN" id="amatAdvN"></span></button>
+        <div id="amatAdv" hidden>
+          <div class="arow"><span id="lblLevels">Cache levels</span><div class="seg" id="segLevels" role="group" aria-labelledby="lblLevels"></div></div>
+          <label class="arow" id="aL2hitRow">L2 hit time (cycles) <input type="text" inputmode="decimal" id="aL2hit" value="8" maxlength="12"></label>
+          <label class="arow" id="aL2mrRow" title="Local miss rate: of the accesses that reach L2, the fraction that also miss in L2">L2 local miss rate (0 to 1) <input type="text" inputmode="decimal" id="aL2mr" value="0.05" maxlength="12"></label>
+          <div class="arow"><span id="lblMr">L1 miss rate</span><div class="seg" id="segMr" role="group" aria-labelledby="lblMr"></div></div>
+          <label class="arow" id="aOwnRow">My L1 miss rate (0 to 1) <input type="text" inputmode="decimal" id="aOwn" value="0.10" maxlength="12"></label>
+        </div>
+      </div>
+      <div id="amatMsg" role="alert"></div>
+      <div id="amatOut"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer><span class="keys">Keys: Space or &rarr; next &middot; &larr; previous &middot; R reset &middot; Esc leaves Focus</span><span id="footer"></span></footer>
+
+<script>
+/* === CORE START === */
+/* Cache Design Simulator: engine. No page access; runs unchanged in Node.js.
+   One engine feeds every view of the page. An independent reference model
+   (tests/reference_model.py) is compared with it field by field. */
+var CacheCore = (function () {
+  'use strict';
+  var VERSION = '1';
+  var MAX_ACCESSES = 10000;
+  var MAX_ADDR = 0xFFFFFFFC;
+  var CHECK_EVERY = 256;            /* one saved cache state every 256 accesses */
+  var RANDOM_SEED = 51895;          /* fixed: every user sees the same Random run */
+  var ORGS = [1, 2, 4, 8, 'FA'];
+  var BLOCKS = [4, 8, 16, 32, 64];
+  var BSIZES = [4, 8, 16, 32, 64];
+  var ORG_NAME = { 1: 'Direct-mapped', 2: '2-way', 4: '4-way', 8: '8-way', FA: 'Fully associative' };
+
+  /* ---------- small helpers ---------- */
+  function hex(n, w) { return '0x' + (n >>> 0).toString(16).toUpperCase().padStart(w || 1, '0'); }
+  function log2(n) { var k = 0; while ((1 << k) < n) k++; return k; }
+  function group(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------- geometry ---------- */
+  function orgReason(ways, blocks) {
+    if (ways === 1 || ways === 'FA') return '';
+    if (blocks / ways < 2) return ORG_NAME[ways] + ' needs at least ' + (2 * ways) + ' blocks (2 sets)';
+    return '';
+  }
+  function checkConfig(cfg) {
+    if (ORGS.indexOf(cfg.ways) < 0) return 'Unknown organization';
+    if (BLOCKS.indexOf(cfg.blocks) < 0) return 'The number of blocks must be 4, 8, 16, 32 or 64';
+    if (BSIZES.indexOf(cfg.bsize) < 0) return 'The block size must be 4, 8, 16, 32 or 64 bytes';
+    if (['LRU', 'FIFO', 'RANDOM'].indexOf(cfg.repl) < 0) return 'Unknown replacement policy';
+    return orgReason(cfg.ways, cfg.blocks);
+  }
+  function geom(cfg) {
+    var ways = cfg.ways === 'FA' ? cfg.blocks : cfg.ways, sets = cfg.blocks / ways;
+    var ob = log2(cfg.bsize), sb = log2(sets);
+    return { ways: ways, sets: sets, ob: ob, sb: sb, tb: 32 - ob - sb, wbits: ob - 2, words: cfg.bsize / 4, bytes: cfg.blocks * cfg.bsize };
+  }
+  function fields(cfg, addr) {
+    var g = geom(cfg), blk = Math.floor(addr / cfg.bsize);
+    return { blk: blk, tag: Math.floor(blk / g.sets), set: blk % g.sets, off: addr % cfg.bsize, word: (addr % cfg.bsize) >>> 2, base: blk * cfg.bsize };
+  }
+
+  /* ---------- access list parser ---------- */
+  function addrError(tok) {
+    var shown = tok.length > 24 ? tok.slice(0, 24) + '...' : tok;
+    if (/^0[xX]$/.test(tok)) return shown + ' has no hex digits after 0x';
+    if (/^[-−]\s*(0[xX][0-9a-fA-F]+|\d+(\.\d+)?)$/.test(tok)) return shown + ' is negative: addresses go from 0 to 0xFFFFFFFC';
+    if (/^\+/.test(tok)) return shown + ': write the address without a sign';
+    if (/^(\d+\.\d*|\.\d+)$/.test(tok)) return shown + ' is not a whole number';
+    if (/^0[bB][01]+$/.test(tok)) {
+      var bits = tok.slice(2).replace(/^0+(?=.)/, '');
+      if (bits.length > 32) return shown + ' is a binary number, which is not accepted: use hex such as 0x40 or a decimal number';
+      var bv = parseInt(bits, 2); return shown + ' is a binary number, which is not accepted: write ' + hex(bv) + ' or ' + bv;
+    }
+    if (/^[0-9a-fA-F]+[hH]$/.test(tok)) return shown + ': write hex with 0x in front (0x' + tok.slice(0, -1).toUpperCase().slice(0, 20) + ')';
+    if (/^0[xX]/.test(tok)) return shown + ' is not a hex number (digits 0-9 and A-F only)';
+    if (/^\d[\d,_]*$/.test(tok)) return shown + ': write the number without separators';
+    if (/^[0-9a-fA-F]+$/.test(tok)) return shown + ': write hex with 0x in front (0x' + tok.toUpperCase().slice(0, 20) + ')';
+    return '"' + shown + '" is not an address: use hex such as 0x40 or a decimal number';
+  }
+  function parseAddr(tok) {
+    var isHex = /^0[xX][0-9a-fA-F]+$/.test(tok), isDec = /^\d+$/.test(tok);
+    if (!isHex && !isDec) return { err: addrError(tok) };
+    var digits = (isHex ? tok.slice(2) : tok).replace(/^0+(?=.)/, '');
+    var shown = tok.length > 24 ? tok.slice(0, 24) + '...' : tok;
+    if (digits.length > (isHex ? 8 : 10)) return { err: shown + ' is above 0xFFFFFFFC (addresses are 32 bits)' };
+    var v = isHex ? parseInt(digits, 16) : parseInt(digits, 10);
+    if (v > 0xFFFFFFFF) return { err: shown + ' is above 0xFFFFFFFC (addresses are 32 bits)' };
+    if (v % 4 !== 0) return { err: shown + ' is not a multiple of 4 (word accesses)' };
+    return { v: v, dec: isDec };
+  }
+  /* parseLine: {skip:true} | {err:msg} | {op, addr, dec, label} */
+  function parseLine(line) {
+    var hash = line.indexOf('#'), label = '';
+    if (hash >= 0) { label = line.slice(hash + 1).trim(); line = line.slice(0, hash); }
+    var t = line.trim();
+    if (!t) return { skip: true };
+    if (t.indexOf(';') >= 0) return { err: 'A semicolon (;) cannot separate accesses: write one access per line' };
+    var tok = t.split(/\s+/), w = tok[0].toLowerCase(), op;
+    if (w === 'load' || w === 'l') op = 'load';
+    else if (w === 'store' || w === 's') op = 'store';
+    else {
+      var s0 = tok[0].length > 20 ? tok[0].slice(0, 20) + '...' : tok[0];
+      if (/^(0[xX][0-9a-fA-F]*|\d+)$/.test(tok[0])) return { err: 'Missing operation: write load or store before ' + s0 };
+      return { err: 'Unknown operation "' + s0 + '": use load or store' };
+    }
+    if (tok.length < 2) return { err: 'Missing address after ' + op };
+    if (tok.length > 2) {
+      var ex = tok.slice(2).join(' '); if (ex.length > 20) ex = ex.slice(0, 20) + '...';
+      /* "- 4" and "40 h" style slips get the precise message */
+      if (/^[-−]$/.test(tok[1])) return { err: addrError(tok[1] + tok[2]) };
+      return { err: 'Extra text "' + ex + '" after the address (one access per line)' };
+    }
+    var a = parseAddr(tok[1]);
+    if (a.err) return { err: a.err };
+    if (label.length > 40) label = label.slice(0, 40);
+    return { op: op, addr: a.v, dec: a.dec, label: label };
+  }
+  /* parseList(text): never throws, never skips a bad line.
+     -> {acc:[{op,addr,dec,label,line}], errors:[{line,msg}], nErrors, count, tooMany, empty, lines} */
+  function parseList(text) {
+    var acc = [], errors = [], nErr = 0, count = 0, pos = 0, ln = 0, n = text.length, MAXE = 200;
+    while (pos <= n) {
+      var e = text.indexOf('\n', pos); if (e < 0) e = n;
+      ln++;
+      var raw = text.slice(pos, e); pos = e + 1;
+      if (raw.length > 400) { nErr++; if (errors.length < MAXE) errors.push({ line: ln, msg: 'This line is too long (one access per line)' }); continue; }
+      var r = parseLine(raw.replace(/\r$/, ''));
+      if (r.skip) continue;
+      if (r.err) { nErr++; if (errors.length < MAXE) errors.push({ line: ln, msg: r.err }); continue; }
+      count++;
+      if (count <= MAX_ACCESSES) { r.line = ln; acc.push(r); }
+    }
+    var out = { acc: acc, errors: errors, nErrors: nErr, count: count, tooMany: count > MAX_ACCESSES, empty: count === 0 && nErr === 0, lines: ln, summary: '' };
+    if (out.tooMany) out.summary = 'This list has ' + group(count) + ' accesses; the limit is ' + group(MAX_ACCESSES) + '.';
+    else if (out.empty) out.summary = 'Add at least one access';
+    out.ok = !nErr && !out.tooMany && !out.empty;
+    return out;
+  }
+
+  /* ---------- "Create access list" builder ---------- */
+  function wholeField(name, s, min) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { err: name + ': enter a whole number' };
+    if (!/^\d+$/.test(s)) return { err: name + ': ' + (s.length > 14 ? s.slice(0, 14) + '...' : s) + ' is not a whole number of ' + min + ' or more' };
+    if (s.replace(/^0+/, '').length > 9) return { big: true, v: Infinity };
+    var v = parseInt(s, 10);
+    if (v < min) return { err: name + ' must be ' + min + ' or more' };
+    return { v: v };
+  }
+  function addrField(name, s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { err: name + ': enter an address' };
+    if (/\s/.test(s)) return { err: name + ': ' + addrError(s.replace(/\s+/g, '')) };
+    var a = parseAddr(s);
+    if (a.err) return { err: name + ': ' + a.err };
+    return { v: a.v };
+  }
+  /* p: {kind:'one'|'three', op:'load'|'store', a, b, c, count, passes, stride} (all text)
+     -> {ok, text, total, errors:{field:msg}, summary} */
+  function buildPattern(p) {
+    var errors = {}, three = p.kind === 'three';
+    var A = addrField('Start of A', p.a); if (A.err) errors.a = A.err;
+    var B = null, C = null;
+    if (three) {
+      B = addrField('Start of B', p.b); if (B.err) errors.b = B.err;
+      C = addrField('Start of C', p.c); if (C.err) errors.c = C.err;
+    }
+    var N = wholeField('Elements', p.count, 1); if (N.err) errors.count = N.err;
+    var P = wholeField('Passes', p.passes, 1); if (P.err) errors.passes = P.err;
+    var S = wholeField('Stride', p.stride, 1); if (S.err) errors.stride = S.err;
+    var k;
+    for (k in errors) return { ok: false, errors: errors, summary: '' };
+    var per = three ? 3 : 1;
+    var total = N.v * P.v * per;
+    if (!(total <= MAX_ACCESSES)) {
+      var shown = isFinite(total) && total < 1e15 ? group(total) : 'more than 1,000,000,000';
+      return { ok: false, errors: {}, total: total, summary: 'This pattern makes ' + shown + ' accesses; the limit is ' + group(MAX_ACCESSES) + '.' };
+    }
+    var lastOff = 4 * S.v * (N.v - 1), bases = three ? [['A', A.v, 'a'], ['B', B.v, 'b'], ['C', C.v, 'c']] : [['A', A.v, 'a']];
+    for (k = 0; k < bases.length; k++) {
+      if (bases[k][1] + lastOff > MAX_ADDR) {
+        errors[bases[k][2]] = 'The last element of ' + bases[k][0] + ' would be above 0xFFFFFFFC: lower the start, the elements or the stride';
+        return { ok: false, errors: errors, summary: '' };
+      }
+    }
+    var out = [], pass, i, idx;
+    for (pass = 0; pass < P.v; pass++) for (i = 0; i < N.v; i++) {
+      idx = i * S.v;
+      if (three) {
+        out.push('load ' + hex(A.v + 4 * idx) + '  # A[' + idx + ']');
+        out.push('load ' + hex(B.v + 4 * idx) + '  # B[' + idx + ']');
+        out.push('store ' + hex(C.v + 4 * idx) + '  # C[' + idx + ']');
+      } else out.push((p.op === 'store' ? 'store ' : 'load ') + hex(A.v + 4 * idx) + '  # A[' + idx + ']');
+    }
+    return { ok: true, text: out.join('\n'), total: total, errors: {}, summary: '' };
+  }
+
+  /* ---------- Random replacement: one fixed stream per set ---------- */
+  function rngInit(set) {
+    var h = (RANDOM_SEED ^ Math.imul(set + 1, 0x9E3779B1)) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85EBCA6B) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xC2B2AE35) >>> 0; h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function rngNext(x) { return (Math.imul(1664525, x) + 1013904223) >>> 0; }   /* 32-bit linear congruential generator */
+  function rngPick(x, n) { return (x >>> 16) % n; }
+
+  /* ---------- the cache model ---------- */
+  function newState(cfg) {
+    var g = geom(cfg), s, st = {
+      valid: new Uint8Array(cfg.blocks), dirty: new Uint8Array(cfg.blocks), blk: new Uint32Array(cfg.blocks),
+      rec: [], fifo: [], rng: new Uint32Array(g.sets), shFA: [], shOrg: [],
+      c: { n: 0, loads: 0, stores: 0, hit: 0, cold: 0, conf: 0, cap: 0, bypass: 0, bread: 0, wwrite: 0, bback: 0 }, dirtyLeft: 0
+    };
+    for (s = 0; s < g.sets; s++) { st.rec.push([]); st.fifo.push([]); st.shOrg.push([]); st.rng[s] = rngInit(s); }
+    return st;
+  }
+  function copyC(c) { return { n: c.n, loads: c.loads, stores: c.stores, hit: c.hit, cold: c.cold, conf: c.conf, cap: c.cap, bypass: c.bypass, bread: c.bread, wwrite: c.wwrite, bback: c.bback }; }
+  function copyState(st) {
+    return {
+      valid: st.valid.slice(), dirty: st.dirty.slice(), blk: st.blk.slice(),
+      rec: st.rec.map(function (a) { return a.slice(); }), fifo: st.fifo.map(function (a) { return a.slice(); }),
+      rng: st.rng.slice(), shFA: st.shFA.slice(), shOrg: st.shOrg.map(function (a) { return a.slice(); }),
+      c: copyC(st.c), dirtyLeft: st.dirtyLeft
+    };
+  }
+  function touch(list, x, front) { var i = list.indexOf(x); if (i >= 0) list.splice(i, 1); if (front) list.unshift(x); else list.push(x); }
+
+  /* One access. firstLoad: Map block -> number of the access that first loaded it into the cache. */
+  function stepState(cfg, g, st, firstLoad, t, a) {
+    var f = fields(cfg, a.addr), base0 = f.set * g.ways, w, way = -1, c = st.c;
+    for (w = 0; w < g.ways; w++) if (st.valid[base0 + w] && st.blk[base0 + w] === f.blk) { way = w; break; }
+    var row = { op: a.op, addr: a.addr, tag: f.tag, set: f.set, off: f.off, word: f.word, base: f.base, blk: f.blk,
+      kind: 'hit', way: -1, fill: null, evBase: null, evDirty: 0, wback: 0, bread: 0, wword: 0, lruKeeps: false, rnd: false };
+    var bypass = a.op === 'store' && !cfg.alloc;        /* applies only when the store misses */
+    var faHit = st.shFA.indexOf(f.blk) >= 0;
+    var useOrg = cfg.repl !== 'LRU' && g.ways > 1 && g.sets > 1, orgList = st.shOrg[f.set];
+    var orgHit = useOrg ? orgList.indexOf(f.blk) >= 0 : faHit;
+    c.n++; if (a.op === 'store') c.stores++; else c.loads++;
+    if (way >= 0) { c.hit++; }
+    else if (bypass) {
+      row.kind = 'bypass'; c.bypass++; c.wwrite++; row.wword = 1;       /* the word goes straight to DRAM */
+    } else {
+      var seen = firstLoad.has(f.blk) && firstLoad.get(f.blk) < t;
+      if (!seen) row.kind = 'cold';
+      else if (g.sets === 1) row.kind = 'cap';                           /* fully associative: no placement limit, so never a conflict */
+      else row.kind = faHit ? 'conf' : 'cap';
+      c[row.kind]++;
+      if (seen && cfg.repl !== 'LRU' && g.ways > 1) row.lruKeeps = orgHit;
+      for (w = 0; w < g.ways; w++) if (!st.valid[base0 + w]) { way = w; break; }
+      if (way >= 0) row.fill = 'empty';
+      else {
+        row.fill = 'evict';
+        if (g.ways === 1) way = 0;
+        else if (cfg.repl === 'LRU') way = st.rec[f.set][g.ways - 1];
+        else if (cfg.repl === 'FIFO') way = st.fifo[f.set][0];
+        else { st.rng[f.set] = rngNext(st.rng[f.set]); way = rngPick(st.rng[f.set], g.ways); row.rnd = true; }
+        row.evBase = st.blk[base0 + way] * cfg.bsize; row.evDirty = st.dirty[base0 + way];
+        if (st.dirty[base0 + way]) { st.dirtyLeft--; if (cfg.wb) { c.bback++; row.wback = 1; } }
+      }
+      touch(st.fifo[f.set], way, false);
+      st.valid[base0 + way] = 1; st.dirty[base0 + way] = 0; st.blk[base0 + way] = f.blk;
+      c.bread++; row.bread = 1;
+      if (!firstLoad.has(f.blk)) firstLoad.set(f.blk, t);
+    }
+    if (way >= 0) {
+      touch(st.rec[f.set], way, true);
+      if (a.op === 'store') {
+        if (cfg.wb) { if (!st.dirty[base0 + way]) { st.dirty[base0 + way] = 1; st.dirtyLeft++; } }
+        else { c.wwrite++; row.wword = 1; }
+      }
+      /* the two comparison caches (always LRU) follow the same allocate rule */
+      var i = st.shFA.indexOf(f.blk);
+      if (i >= 0) st.shFA.splice(i, 1); else if (st.shFA.length >= cfg.blocks) st.shFA.shift();
+      st.shFA.push(f.blk);
+      if (useOrg) { i = orgList.indexOf(f.blk); if (i >= 0) orgList.splice(i, 1); else if (orgList.length >= g.ways) orgList.shift(); orgList.push(f.blk); }
+    }
+    row.way = way;
+    row.c = copyC(c); row.dirtyLeft = st.dirtyLeft;
+    return row;
+  }
+
+  function viewOf(cfg, g, st) {
+    var nr = [], s;
+    for (s = 0; s < g.sets; s++) nr.push(rngPick(rngNext(st.rng[s]), g.ways));
+    return { valid: st.valid.slice(), dirty: st.dirty.slice(), blk: st.blk.slice(),
+      rec: st.rec.map(function (a) { return a.slice(); }), fifo: st.fifo.map(function (a) { return a.slice(); }), nextRand: nr,
+      c: copyC(st.c), dirtyLeft: st.dirtyLeft };
+  }
+  /* ways of one set in a view: [{v,d,tag,base}] */
+  function setWays(cfg, view, set) {
+    var g = geom(cfg), out = [], w, i;
+    for (w = 0; w < g.ways; w++) {
+      i = set * g.ways + w;
+      out.push(view.valid[i] ? { v: 1, d: view.dirty[i], tag: Math.floor(view.blk[i] / g.sets), base: view.blk[i] * cfg.bsize } : { v: 0, d: 0, tag: null, base: null });
+    }
+    return out;
+  }
+  /* replacement state of one set: what the next miss in this set would do */
+  function replInfo(cfg, view, set) {
+    var g = geom(cfg), w, empty = -1;
+    for (w = 0; w < g.ways; w++) if (!view.valid[set * g.ways + w]) { empty = w; break; }
+    var r = { type: 'none', empty: empty, victim: empty, order: [], bit: 0 };
+    if (g.ways === 1) { r.victim = 0; return r; }
+    if (cfg.repl === 'LRU') {
+      r.order = view.rec[set].slice();                    /* most recently used first */
+      if (g.ways === 2) { r.type = 'lrubit'; r.bit = r.order.length ? 1 - r.order[0] : 0; if (empty < 0) r.victim = r.bit; }
+      else { r.type = 'lru'; if (empty < 0) r.victim = r.order[g.ways - 1]; }
+    } else if (cfg.repl === 'FIFO') {
+      r.type = 'fifo'; r.order = view.fifo[set].slice();  /* loaded earliest first */
+      if (empty < 0) r.victim = r.order[0];
+    } else { r.type = 'random'; r.pick = view.nextRand[set]; if (empty < 0) r.victim = r.pick; }
+    return r;
+  }
+
+  /* simulate(cfg, acc): runs the whole list once, keeps one small row per access and a
+     saved cache state every CHECK_EVERY accesses. detail(k) rebuilds access k from the nearest one. */
+  function simulate(cfg, acc) {
+    var bad = checkConfig(cfg); if (bad) throw new Error(bad);
+    var g = geom(cfg), st = newState(cfg), firstLoad = new Map(), rows = [], checks = [copyState(st)], t;
+    for (t = 0; t < acc.length; t++) {
+      rows.push(stepState(cfg, g, st, firstLoad, t, acc[t]));
+      if ((t + 1) % CHECK_EVERY === 0) checks.push(copyState(st));
+    }
+    var finalView = viewOf(cfg, g, st), cache = null;
+    function detail(k) {                       /* k = 0 (before the first access) .. acc.length */
+      if (k < 0 || k > acc.length || k !== Math.floor(k)) throw new Error('No access number ' + k);
+      if (cache && cache.k === k) return cache;
+      var s, i, before, row = null;
+      if (k === 0) { s = copyState(checks[0]); before = viewOf(cfg, g, s); cache = { k: 0, row: null, before: before, after: before }; return cache; }
+      var ci = Math.floor((k - 1) / CHECK_EVERY);
+      s = copyState(checks[ci]);
+      for (i = ci * CHECK_EVERY; i < k - 1; i++) stepState(cfg, g, s, firstLoad, i, acc[i]);
+      before = viewOf(cfg, g, s);
+      row = stepState(cfg, g, s, firstLoad, k - 1, acc[k - 1]);
+      cache = { k: k, row: row, before: before, after: viewOf(cfg, g, s) };
+      return cache;
+    }
+    return { cfg: cfg, g: g, n: acc.length, rows: rows, detail: detail, finalView: finalView,
+      counters: function (k) { return k > 0 ? rows[k - 1].c : checks[0].c; },
+      dirtyLeft: function (k) { return k > 0 ? rows[k - 1].dirtyLeft : 0; }, checkpoints: checks.length };
+  }
+
+  /* ---------- lookup hardware: every wire value of one lookup (state before the access) ---------- */
+  function lookupModel(cfg, d) {
+    var g = geom(cfg), row = d.row, ways = setWays(cfg, d.before, row.set), m = { ways: [], hit: 0, hitWay: -1 }, w;
+    for (w = 0; w < g.ways; w++) {
+      var e = ways[w], cmp = e.v ? (e.tag === row.tag ? 1 : 0) : null;      /* null: unknown stored tag */
+      var h = e.v && cmp === 1 ? 1 : 0;
+      m.ways.push({ v: e.v, d: e.v ? e.d : null, tag: e.tag, base: e.base, cmp: cmp, h: h });
+      if (h) { m.hit = 1; m.hitWay = w; }
+    }
+    m.tag = row.tag; m.set = row.set; m.off = row.off; m.word = row.word;
+    m.dataBits = cfg.bsize * 8;
+    m.victim = row.kind === 'hit' || row.kind === 'bypass' ? -1 : row.way;
+    return m;
+  }
+
+  /* ---------- exact decimal arithmetic for miss rate and AMAT ---------- */
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+  function rat(n, d) { if (d < 0n) { n = -n; d = -d; } var k = gcd(n < 0n ? -n : n, d); return k > 1n ? { n: n / k, d: d / k } : { n: n, d: d }; }
+  function rInt(i) { return { n: BigInt(i), d: 1n }; }
+  function rAdd(a, b) { return rat(a.n * b.d + b.n * a.d, a.d * b.d); }
+  function rMul(a, b) { return rat(a.n * b.n, a.d * b.d); }
+  function rDiv(a, b) { return rat(a.n * b.d, a.d * b.n); }
+  /* decimal text -> exact fraction, or null */
+  function parseDec(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s) || s.length > 12) return null;
+    var p = s.split('.'), fr = p[1] || '';
+    return rat(BigInt((p[0] || '0') + fr), 10n ** BigInt(fr.length));
+  }
+  /* round half up to maxDec places; keep at least minDec */
+  function fmtRat(r, maxDec, minDec) {
+    var sc = 10n ** BigInt(maxDec), q = (2n * r.n * sc + r.d) / (2n * r.d);
+    var ip = (q / sc).toString(), fp = (q % sc).toString().padStart(maxDec, '0');
+    while (fp.length > minDec && fp.charAt(fp.length - 1) === '0') fp = fp.slice(0, -1);
+    return fp ? ip + '.' + fp : ip;
+  }
+  function fmtTime(r) { return fmtRat(r, 3, 1); }           /* cycles: at most 3 decimals, at least 1 */
+  function fmtRate(r) { return fmtRat(r, 3, 3); }           /* miss rate: always 3 decimals */
+  /* echo of a typed value: exactly the digits that were typed (".5" is shown as "0.5", "2." as "2") */
+  function echo(s) { s = String(s).trim(); if (s.charAt(0) === '.') s = '0' + s; if (s.charAt(s.length - 1) === '.') s = s.slice(0, -1); return s; }
+  /* exact text of a fraction whose decimal form ends (denominator 2^a 5^b); null if it does not end within 40 places */
+  function fmtExact(r) {
+    var k, sc = 1n;
+    for (k = 0; k <= 40; k++) { if ((r.n * sc) % r.d === 0n) return fmtRat(r, k, 0); sc *= 10n; }
+    return null;
+  }
+  function isExact(r, places) { return (r.n * 10n ** BigInt(places)) % r.d === 0n; }
+  /* a time result: 3 decimals (at least 1). A value below 0.01 gets more decimals, until it shows
+     2 significant digits or is exact, so a small AMAT is never shown as 0.0 */
+  function fmtResult(r) {
+    var dec = 3, t = fmtRat(r, 3, 1);
+    while (r.n > 0n && r.n * 100n < r.d && dec < 12 && !isExact(r, dec) && t.replace(/^[0.]*/, '').length < 2) { dec++; t = fmtRat(r, dec, 1); }
+    return { t: t, exact: isExact(r, dec) };
+  }
+  function cyc(t) { return t === '1' ? 'cycle' : 'cycles'; }
+  function checkTime(name, s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { err: name + ': enter a number' };
+    if (/^[-−]/.test(s)) return { err: name + ' must be 0 or more' };
+    var r = parseDec(s);
+    if (!r) return { err: name + ': ' + (s.length > 12 ? s.slice(0, 12) + '...' : s) + ' is not a number' };
+    if (r.n > 1000000n * r.d) return { err: name + ' must be at most 1,000,000' };
+    return { r: r };
+  }
+  function checkRate(name, s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return { err: name + ': enter a number from 0 to 1' };
+    if (/^[-−]/.test(s)) return { err: name + ' must be from 0 to 1' };
+    if (/%$/.test(s)) return { err: name + ': enter a fraction from 0 to 1 (0.05 for 5%)' };
+    var r = parseDec(s);
+    if (!r) return { err: name + ': ' + (s.length > 12 ? s.slice(0, 12) + '...' : s) + ' is not a number' };
+    if (r.n > r.d) return { err: name + ' must be from 0 to 1' };
+    return { r: r };
+  }
+  /* amat(inp, misses, n): inp = {levels:1|2, hit, pen, l2hit, l2mr, own:bool, ownRate} (text values)
+     -> {ok, errors:{field:msg}, mr, l1pen, amat, speedup, text:{...}} ; mr null before access 1 */
+  function amat(inp, misses, n) {
+    var errors = {}, hit = checkTime('L1 hit time', inp.hit), pen = checkTime('DRAM miss penalty', inp.pen), l2hit = null, l2mr = null, own = null;
+    if (hit.err) errors.hit = hit.err;
+    if (pen.err) errors.pen = pen.err;
+    if (inp.levels === 2) {
+      l2hit = checkTime('L2 hit time', inp.l2hit); if (l2hit.err) errors.l2hit = l2hit.err;
+      l2mr = checkRate('L2 local miss rate', inp.l2mr); if (l2mr.err) errors.l2mr = l2mr.err;
+    }
+    if (inp.own) { own = checkRate('L1 miss rate', inp.ownRate); if (own.err) errors.ownRate = own.err; }
+    var k; for (k in errors) return { ok: false, errors: errors };
+    var mr = inp.own ? own.r : (n > 0 ? rat(BigInt(misses), BigInt(n)) : null);
+    var out = { ok: true, errors: {}, mr: mr, hit: hit.r, pen: pen.r, l2hit: l2hit && l2hit.r, l2mr: l2mr && l2mr.r, l1pen: null, amat: null, speedup: null, text: {} };
+    out.l1pen = inp.levels === 2 ? rAdd(l2hit.r, rMul(l2mr.r, pen.r)) : pen.r;
+    out.text.hit = echo(inp.hit); out.text.pen = echo(inp.pen); out.text.l1pen = inp.levels === 2 ? fmtExact(out.l1pen) : out.text.pen;
+    if (inp.levels === 2) { out.text.l2hit = echo(inp.l2hit); out.text.l2mr = echo(inp.l2mr); }
+    if (!mr) return out;
+    out.amat = rAdd(hit.r, rMul(mr, out.l1pen));
+    var fa = fmtResult(out.amat);
+    out.text.mr = inp.own ? echo(inp.ownRate) : fmtRate(mr); out.text.amat = fa.t; out.text.amatEq = fa.exact ? '=' : '≈';
+    if (out.amat.n > 0n) { out.speedup = rDiv(pen.r, out.amat); out.text.speedup = fmtRat(out.speedup, 2, 2); out.text.speedupEq = isExact(out.speedup, 2) ? '=' : '≈'; }
+    return out;
+  }
+  function missRateText(misses, n) { return n > 0 ? group(misses) + '/' + group(n) + ' = ' + fmtRate(rat(BigInt(misses), BigInt(n))) : '—'; }
+
+  return { VERSION: VERSION, MAX_ACCESSES: MAX_ACCESSES, MAX_ADDR: MAX_ADDR, CHECK_EVERY: CHECK_EVERY, RANDOM_SEED: RANDOM_SEED,
+    ORGS: ORGS, BLOCKS: BLOCKS, BSIZES: BSIZES, ORG_NAME: ORG_NAME,
+    hex: hex, group: group, orgReason: orgReason, checkConfig: checkConfig, geom: geom, fields: fields,
+    parseLine: parseLine, parseList: parseList, buildPattern: buildPattern,
+    simulate: simulate, setWays: setWays, replInfo: replInfo, lookupModel: lookupModel,
+    rngInit: rngInit, rngNext: rngNext, rngPick: rngPick,
+    parseDec: parseDec, fmtRat: fmtRat, fmtTime: fmtTime, fmtRate: fmtRate, checkTime: checkTime, checkRate: checkRate, amat: amat, echo: echo, fmtExact: fmtExact, fmtResult: fmtResult, cyc: cyc, missRateText: missRateText, rat: rat };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CacheCore;
+/* === CORE END === */
+</script>
+<script>
+/* Lookup hardware drawing: one function for direct-mapped, k-way and fully associative.
+   It draws the looked-up set as it is BEFORE the access (what the lookup sees).
+   Every value comes from CacheCore.lookupModel(); the values that were drawn are also
+   written to the data-model attribute of the <svg>, so a test can check every wire. */
+var HW = (function () {
+  'use strict';
+  var C = CacheCore, hex = C.hex;
+  var ACT = '#C45F12', IDLE = '#7b8088', BUSC = '#222', NEU = '#444', SOFT = '#FBE9DA';
+  var FS = 15, H = 453;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function T(x, y, t, o) {
+    o = o || {};
+    var cls = (o.c || '') + (o.m ? ' mono' : '');
+    return '<text x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '"' + (cls.trim() ? ' class="' + cls.trim() + '"' : '') + ' text-anchor="' + (o.a || 'start') + '" font-size="' + (o.s || FS) + '"' +
+      (o.w ? ' font-weight="' + o.w + '"' : '') + (o.f ? ' fill="' + o.f + '"' : '') + (o.i ? ' font-style="italic"' : '') + '>' + t + '</text>';
+  }
+  function look(k) {
+    if (k === 'bus') return { c: BUSC, w: 5, d: '', al: 13, ah: 7 };
+    if (k === 'n') return { c: NEU, w: 2.2, d: '', al: 11, ah: 5.5 };
+    return k ? { c: ACT, w: 3.8, d: '', al: 12, ah: 6.5 } : { c: IDLE, w: 1.8, d: ' stroke-dasharray="6,4"', al: 10, ah: 5 };
+  }
+  function head(x1, y1, x2, y2, k) {
+    var L = look(k), dx = x2 - x1, dy = y2 - y1, m = Math.hypot(dx, dy) || 1, ux = dx / m, uy = dy / m, bx = x2 - ux * L.al, by = y2 - uy * L.al;
+    return '<polygon points="' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' ' + (bx - uy * L.ah).toFixed(1) + ',' + (by + ux * L.ah).toFixed(1) + ' ' + (bx + uy * L.ah).toFixed(1) + ',' + (by - ux * L.ah).toFixed(1) + '" fill="' + L.c + '"/>';
+  }
+  /* wire(points, kind, arrow, hops): hops are bumps on horizontal segments where a vertical wire crosses */
+  function wire(pts, k, arrow, hops) {
+    var L = look(k), R = 6, hd = '', i; pts = pts.map(function (p) { return p.slice(); }); hops = hops || [];
+    if (arrow !== false) {
+      var a = pts[pts.length - 2], b = pts[pts.length - 1]; hd = head(a[0], a[1], b[0], b[1], k);
+      var dx = b[0] - a[0], dy = b[1] - a[1], m = Math.hypot(dx, dy) || 1, cut = Math.min(L.al * 0.8, m - 0.5); b[0] -= dx / m * cut; b[1] -= dy / m * cut;
+    }
+    var d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    for (i = 1; i < pts.length; i++) {
+      var p = pts[i - 1], q = pts[i];
+      if (Math.abs(p[1] - q[1]) < 0.01) {
+        var dir = q[0] > p[0] ? 1 : -1, lo = Math.min(p[0], q[0]) + R, hi = Math.max(p[0], q[0]) - R;
+        hops.filter(function (h) { return Math.abs(h[1] - p[1]) < 0.6 && h[0] > lo && h[0] < hi; })
+          .sort(function (u, v) { return dir * (u[0] - v[0]); })
+          .forEach(function (h) { d += ' L' + (h[0] - dir * R).toFixed(1) + ',' + p[1].toFixed(1) + ' A' + R + ',' + R + ' 0 0 ' + (dir > 0 ? 1 : 0) + ' ' + (h[0] + dir * R).toFixed(1) + ',' + p[1].toFixed(1); });
+      }
+      d += ' L' + q[0].toFixed(1) + ',' + q[1].toFixed(1);
+    }
+    return '<path d="' + d + '" fill="none" stroke="' + L.c + '" stroke-width="' + L.w + '" stroke-linejoin="round"' + L.d + '/>' + hd;
+  }
+  function dot(x, y, k) { return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (k === 'bus' ? 5 : 4.5) + '" fill="' + look(k).c + '"/>'; }
+  function slash(x, y, n, vertical, above) {     /* bus-width mark: a short slash and the number of bits */
+    var s = vertical ? '<line x1="' + (x - 7) + '" y1="' + (y + 5) + '" x2="' + (x + 7) + '" y2="' + (y - 5) + '" stroke="#111" stroke-width="2"/>'
+      : '<line x1="' + (x - 5) + '" y1="' + (y + 7) + '" x2="' + (x + 5) + '" y2="' + (y - 7) + '" stroke="#111" stroke-width="2"/>';
+    return s + (vertical ? T(x + 11, y + 5, n, { s: 14, w: 700, c: 'wl' }) : T(x, above === false ? y + 22 : y - 11, n, { s: 14, w: 700, a: 'middle', c: 'wl' }));
+  }
+  function wrap(text, max) {
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function (w) { if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+    if (cur) lines.push(cur); return lines;
+  }
+  /* width of a text in drawing units, on the safe (wide) side for the usual system fonts */
+  function estW(t, em, bold) {
+    var w = 0, i, ch;
+    for (i = 0; i < t.length; i++) {
+      ch = t.charAt(i);
+      w += ch === ' ' ? 0.34 : /[0-9A-HK-Z–=?]/.test(ch) ? 0.68 : /[ijlI.,:;()'!]/.test(ch) ? 0.36 : /[mwMW]/.test(ch) ? 0.92 : 0.6;
+    }
+    return w * em * (bold ? 1.08 : 1);
+  }
+  function wrapW(text, maxW, em, bold) {
+    var words = text.split(' '), lines = [], cur = '';
+    words.forEach(function (w) { if (cur && estW(cur + ' ' + w, em, bold) > maxW) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+    if (cur) lines.push(cur); return lines;
+  }
+  function range(cfg, base) { return hex(base) + '–' + hex(base + cfg.bsize - 1); }
+
+  /* which ways are drawn: all if they fit, otherwise way 0, 1, the active way with its neighbours and the last way.
+     With outputs hidden the choice never depends on the access. */
+  function chooseWays(nw, active, fits) {
+    var all = [], i; for (i = 0; i < nw; i++) all.push(i);
+    if (fits(all, 0)) return all;
+    var lists = [], last = nw - 1, a = active;
+    if (a >= 0) lists.push([0, 1, a - 1, a, a + 1, last], [0, a - 1, a, a + 1, last], [0, 1, a, last], [0, a, last], [a]);
+    else lists.push([0, 1, 2, 3, 4, last], [0, 1, 2, 3, last], [0, 1, 2, last], [0, 1, last], [0, last], [0]);
+    for (i = 0; i < lists.length; i++) {
+      var seen = {}, l = lists[i].filter(function (w) { if (w < 0 || w > last || seen[w]) return false; seen[w] = 1; return true; }).sort(function (p, q) { return p - q; });
+      var gaps = 0, j; for (j = 1; j < l.length; j++) if (l[j] > l[j - 1] + 1) gaps++;
+      if (fits(l, gaps) || i === lists.length - 1) return l;
+    }
+    return [0];
+  }
+
+  /* draw(cfg, d, opt) -> {svg, eq}.  d = sim.detail(k) with k >= 1.  opt: {hide, aspect, label} */
+  function draw(cfg, d, opt) {
+    var g = C.geom(cfg), row = d.row, m = C.lookupModel(cfg, d), Hd = !!opt.hide, wbk = cfg.wb;
+    var W = Math.round(Math.max(1090, Math.min(1900, H * (opt.aspect || 2.4))));
+    var multi = g.ways > 1, dm = !multi, word = cfg.bsize > 4, store = row.op === 'store';
+    var cellsHidden = Hd && g.sets > 1;                      /* the set itself is an answer */
+    var hitWay = Hd ? -1 : m.hitWay, hitOn = !Hd && m.hit === 1;
+    var victim = Hd ? -1 : m.victim, active = hitWay >= 0 ? hitWay : victim;
+    var model = { set: Hd ? '?' : m.set, tag: Hd ? '?' : m.tag, off: Hd ? '?' : m.off, word: Hd ? '?' : m.word, hit: Hd ? '?' : m.hit, hitWay: Hd ? '?' : m.hitWay, ways: {}, shown: [] };
+    var s = '', X0 = 140, RZ = 290, XE = W - RZ, zone = XE - X0;
+    var KW = function (on) { return Hd ? 'n' : (on ? 1 : 0); };
+    /* ---- column widths ---- */
+    var vw = dm ? 30 : 22, dw = wbk ? vw : 0;
+    function widths(list, wide) {
+      var tl = 0, bl = 0;
+      list.forEach(function (w) { var e = m.ways[w]; if (e.v && !cellsHidden) { tl = Math.max(tl, hex(e.tag).length); bl = Math.max(bl, range(cfg, e.base).length); } });
+      var tgw = Math.max(dm ? 120 : 64, 9 * tl + 14), blw = wide ? Math.max(120, 9 * Math.max(bl, 9) + 16) : 42;
+      return { tgw: tgw, blw: blw, cw: vw + dw + tgw + blw };
+    }
+    var wideOK = false, colGap = 10, gapMark = 34;
+    var shown = dm ? [0] : chooseWays(g.ways, active, function (list, gaps) {
+      var ww = widths(list, false); return list.length * ww.cw + (list.length - 1) * colGap + gaps * gapMark <= zone;
+    });
+    var ww = widths(shown, true), n = shown.length, nGaps = 0, i;
+    for (i = 1; i < n; i++) if (shown[i] > shown[i - 1] + 1) nGaps++;
+    var bigGap = n <= 2 ? 44 : colGap;
+    if (n <= 2 && n * ww.cw + (n - 1) * bigGap + nGaps * gapMark <= zone - 20) wideOK = true; else { ww = widths(shown, false); bigGap = colGap; }
+    var cw = ww.cw, total = n * cw + (n - 1) * bigGap + nGaps * gapMark;
+    var xStart = X0 + Math.max(0, (zone - total) / 2) * (n <= 2 ? 0.5 : 0.15);
+    model.shown = shown.slice();
+    /* ---- vertical layout ---- */
+    var BARY = 4, BARB = 48, TAGY = 68, SETY = 90, WTY = 111, RY = 119, RH = 36, RB = RY + RH, BUS = 171, CT = 183, CH = 24, VH = 221, AT = 247, AB = AT + 27;
+    var HLY = 300, BUSY = 307, HYU = 303, HYL = 315, DLY = 332, MT = 347, MB = 385, OUTY = 415, SELY = 448, WSY = 86;
+    var ORX = W - 199, ORT = 321, ORB = 351, HBT = 365, HBB = 389, CPUL = W - 127, CPUR = W - 23, CPUT = 361, CPUB = 430, WSX = W - 5;
+    var Q = function (v) { return Hd ? '?' : v; };
+    s += '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" font-size="' + FS + '" role="img" aria-label="Lookup hardware for this access">';
+    s += '<defs><pattern id="hwmp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3" height="8" fill="#e3e3e3"/></pattern></defs>';
+    /* ---- address field bar: Tag | Set index | Block offset ---- */
+    var parts = [{ k: 'Tag', bits: '31:' + (32 - g.tb), nb: g.tb, v: hex(row.tag), fl: 3 }];
+    if (g.sb) parts.push({ k: 'Set index', bits: (g.ob + g.sb - 1) + ':' + g.ob, nb: g.sb, v: String(row.set), fl: 1.7 });
+    parts.push({ k: 'Block offset', bits: (g.ob - 1) + ':0', nb: g.ob, v: String(row.off), fl: 2.1 });
+    var bx0 = 350, bw = Math.min(540, W - 350 - 300), tw = parts.reduce(function (a, p) { return a + p.fl; }, 0), xx = bx0, pos = {};
+    var dash = { 'Tag': '', 'Set index': ' stroke-dasharray="7,3"', 'Block offset': ' stroke-dasharray="2,3"' };
+    parts.forEach(function (p) {
+      var w = bw * p.fl / tw; pos[p.k] = [xx, w];
+      s += '<rect class="bx" x="' + xx.toFixed(1) + '" y="' + BARY + '" width="' + w.toFixed(1) + '" height="' + (BARB - BARY) + '" fill="#fff" stroke="#222" stroke-width="2"' + dash[p.k] + '/>' +
+        T(xx + w / 2, BARY + 19, p.k + ' = <tspan class="mono">' + Q(p.v) + '</tspan>', { a: 'middle', w: 700 }) + T(xx + w / 2, BARY + 38, 'bits ' + p.bits, { a: 'middle', f: '#333' });
+      xx += w;
+    });
+    s += '<rect x="' + (bx0 - 110) + '" y="' + BARY + '" width="' + (bw + 110) + '" height="' + (BARB - BARY) + '" fill="#fff" fill-opacity="0"><title>Changing the block size or the number of blocks moves the field boundaries, so the set index and tag change.</title></rect>';
+    s += T(bx0 - 15, BARY + 15, 'Address', { a: 'end', w: 700, c: 'wl' }) + T(bx0 - 15, BARY + 34, hex(row.addr, 8), { a: 'end', m: 1, c: 'wl acc-in' });
+    if (!word) s += T(bx0 + bw + 14, BARY + 19, 'Word accesses: the two offset', { c: 'wl' }) + T(bx0 + bw + 14, BARY + 38, 'bits are 00 and are not used', { c: 'wl' });
+    /* ---- columns ---- */
+    var cols = [], cx = xStart, gapsAt = [];
+    shown.forEach(function (w, idx) {
+      if (idx > 0 && w > shown[idx - 1] + 1) { gapsAt.push({ x: cx - bigGap / 2 + gapMark / 2 - (bigGap) / 2 + bigGap / 2, from: shown[idx - 1] + 1, to: w - 1 }); cx += gapMark; }
+      var e = m.ways[w], x = cx, tx = x + vw + dw, bxx = tx + ww.tgw, ccx = tx + ww.tgw / 2;
+      cols.push({ w: w, x: x, e: e, tx: tx, bxx: bxx, ccx: ccx, ax: ccx - 8, vX: x + vw / 2, sX: ccx - 11, aX: ccx + 11, dX: bxx + ww.blw / 2 });
+      cx += cw + bigGap;
+    });
+    gapsAt.forEach(function (gp, k2) { var after = cols.filter(function (c) { return c.w < gp.from; }).pop(), nextC = cols.filter(function (c) { return c.w > gp.to; })[0]; gp.x = after.x + cw + (bigGap + gapMark) / 2; gp.tx = (after.ax + nextC.ax) / 2; });
+    var first = cols[0], lastC = cols[n - 1], frameL = first.x - 7, frameR = lastC.x + cw + 7;
+    /* ---- address tag bus ---- */
+    var tagx0 = pos.Tag[0] + 22, busL = X0 - 22, busR = lastC.aX, busHops = [];
+    cols.forEach(function (c) { [c.vX, c.sX, c.dX].forEach(function (x) { if (x < busR) busHops.push([x, BUS]); }); });
+    s += wire([[tagx0, BARB], [tagx0, TAGY], [busL, TAGY], [busL, BUS], [busR, BUS]], KW(1), false, busHops);
+    s += T(tagx0 - 80, TAGY - 7, 'address tag = <tspan class="mono">' + Q(hex(row.tag)) + '</tspan>', { a: 'end', w: 700, c: 'wl' }) + slash(tagx0 - 52, TAGY, g.tb, false);
+    /* ---- decoder and set row ---- */
+    var rowMid = RY + RH / 2;
+    if (g.sets > 1) {
+      var sx = pos['Set index'][0] + pos['Set index'][1] / 2;
+      s += wire([[sx, BARB], [sx, SETY], [57, SETY], [57, RY - 16]], KW(1), true, [[busL, SETY]]);
+      s += T(busL + 36, SETY - 7, 'set index = <tspan class="mono">' + Q(row.set) + '</tspan>', { w: 700, c: 'wl' }) + slash(busL + 20, SETY, g.sb, false);
+      s += '<rect class="bx" x="10" y="' + (RY - 16) + '" width="94" height="68" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>';
+      if (g.sb === 1) s += T(57, RY + 4, '1-bit set', { a: 'middle', w: 700, s: 14 }) + T(57, RY + 21, 'index selects', { a: 'middle', s: 14 }) + T(57, RY + 38, '1 of 2 sets', { a: 'middle', s: 14 });
+      else s += T(57, RY + 12, g.sb + '-to-' + g.sets, { a: 'middle', w: 700 }) + T(57, RY + 32, 'decoder', { a: 'middle', w: 700 });
+      s += wire([[104, rowMid], [frameL, rowMid]], KW(1), true, [[busL, rowMid]]);
+    } else {
+      s += '<rect class="bx" x="10" y="' + (RY - 16) + '" width="94" height="68" rx="5" fill="url(#hwmp)" stroke="#777" stroke-width="1.5" stroke-dasharray="4,3"/>' +
+        T(57, RY + 4, 'No decoder:', { a: 'middle', w: 700, s: 14 }) + T(57, RY + 21, 'one set, all', { a: 'middle', s: 14 }) + T(57, RY + 38, 'ways checked', { a: 'middle', s: 14 });
+    }
+    var cap1, cap2;
+    if (g.sets > 1) { cap1 = 'Set ' + Q(row.set) + ' before ' + opt.label; cap2 = Hd ? '(its contents: Cache table)' : '(what the lookup sees)'; }
+    else { cap1 = 'The one set before ' + opt.label; cap2 = '(all ' + g.ways + ' ways are compared)'; }
+    s += T(10, BARY + 19, cap1, { w: 700, c: 'wl' }) + T(10, BARY + 38, cap2, { c: 'wl', f: '#222' });
+    s += '<rect x="' + frameL.toFixed(1) + '" y="' + (RY - 5) + '" width="' + (frameR - frameL).toFixed(1) + '" height="' + (RH + 10) + '" rx="4" fill="none" stroke="#555" stroke-width="1.5"/>';
+    /* ---- ways ---- */
+    var anyUnknown = false, shortUnknown = false;
+    cols.forEach(function (c) {
+      var e = c.e, w = c.w, x = c.x, isHit = hitWay === w, isVic = victim === w;
+      var o = model.ways[w] = {};
+      if (multi) s += T(x + cw / 2, WTY - 8, 'Way ' + w + (isVic ? ' (victim)' : ''), { a: 'middle', w: 700, c: 'wl', f: isVic ? '#7a3a06' : '#111' });
+      s += '<rect class="bx" x="' + x.toFixed(1) + '" y="' + RY + '" width="' + cw.toFixed(1) + '" height="' + RH + '" fill="' + (isHit ? SOFT : '#fff') + '" stroke="' + (isHit || isVic ? ACT : '#222') + '" stroke-width="' + (isHit ? 3.5 : (isVic ? 3 : 1.8)) + '"' + (isVic ? ' stroke-dasharray="7,4"' : '') + '/>';
+      var cells = [[x, vw, 'V', cellsHidden ? '?' : String(e.v), 'v']];
+      if (dw) cells.push([x + vw, dw, 'D', cellsHidden ? '?' : (e.v ? String(e.d) : '—'), 'd']);
+      cells.push([c.tx, ww.tgw, 'Tag', cellsHidden ? '?' : (e.v ? hex(e.tag) : null), 'tag']);
+      cells.push([c.bxx, ww.blw, 'Block', cellsHidden ? '?' : (e.v ? (wideOK ? range(cfg, e.base) : 'data') : (wideOK ? null : '—')), 'blk']);
+      cells.forEach(function (q, qi) {
+        var px = q[0], pw = q[1];
+        if (qi) s += '<line x1="' + px.toFixed(1) + '" y1="' + RY + '" x2="' + px.toFixed(1) + '" y2="' + RB + '" stroke="#999"/>';
+        s += T(px + pw / 2, RY + 12, q[2], { a: 'middle', s: 14, f: '#333' });
+        if (q[3] === null) s += T(px + pw / 2, RY + 31, q[4] === 'tag' ? 'unknown' : 'empty', { a: 'middle', s: 14, i: 1, w: 600, f: '#333' });
+        else s += T(px + pw / 2, RY + 32, q[3], { a: 'middle', m: q[3] !== 'data', w: 700, s: q[3] === 'data' ? 14 : FS });
+        o[q[4]] = q[3] === null ? (q[4] === 'tag' ? 'unknown' : 'empty') : q[3];
+      });
+      /* stored tag and address tag into the comparator */
+      var cmpW = dm ? 134 : 58;
+      s += wire([[c.sX, RB], [c.sX, CT]], KW(1)) + dot(c.aX, BUS, KW(1)) + wire([[c.aX, BUS], [c.aX, CT]], KW(1));
+      s += '<rect class="bx" x="' + (c.ccx - cmpW / 2).toFixed(1) + '" y="' + CT + '" width="' + cmpW + '" height="' + CH + '" rx="4" fill="#fff" stroke="#111" stroke-width="2"/>' +
+        T(c.ccx, CT + 17, dm ? 'Tag comparator' : 'CMP ' + w, { a: 'middle', w: 700, s: 14 });
+      var unk = e.v !== 1, cmpV = Hd ? '?' : (unk ? 'u' : String(e.cmp)), hV = Hd ? '?' : String(e.h);
+      o.cmp = cmpV; o.h = hV;
+      s += wire([[c.ccx, CT + CH], [c.ccx, AT]], KW(cmpV === '1'));
+      var lab = cmpV === 'u' ? '0 or 1 (unknown)' : cmpV, room = (c.x + cw + (n > 1 ? bigGap : 200)) - (c.ccx + 9);
+      if (cmpV === 'u') { anyUnknown = true; if (room < 132) { lab = '0 or 1'; shortUnknown = true; } }
+      s += T(c.ccx + 9, CT + CH + 26, lab, { w: 800, c: 'wl' });
+      /* V into the AND */
+      s += wire([[c.vX, RB], [c.vX, VH], [c.ax - 8, VH], [c.ax - 8, AT]], KW(!cellsHidden && e.v === 1));
+      if (dm || wideOK) s += T(c.vX - 9, VH - 6, 'V = ' + (cellsHidden ? '?' : e.v), { a: 'end', w: 700, c: 'wl' });
+      s += '<path class="bx" d="M' + (c.ax - 20).toFixed(1) + ',' + AT + ' h40 v7 a20,20 0 0 1 -40,0 z" fill="#fff" stroke="#111" stroke-width="2"/>' + T(c.ax, AT + 18, 'AND', { a: 'middle', s: 14, w: 800 });
+      c.hOn = hV === '1';
+      s += T(c.ax - 9, HLY, (dm ? 'HIT' : 'H' + w) + ' = ' + hV, { a: 'end', w: 800, c: 'wl', f: c.hOn ? '#8a3d05' : '#222' });
+    });
+    gapsAt.forEach(function (gp) {
+      var t = gp.from === gp.to ? 'Way ' + gp.from : 'Ways ' + gp.from + '–' + gp.to;
+      [RY + 18, CT + 12].forEach(function (yy) { [-9, 0, 9].forEach(function (dx) { s += '<circle cx="' + (gp.x + dx).toFixed(1) + '" cy="' + yy + '" r="2.4" fill="#444"/>'; }); });
+      s += T(gp.tx, AT + 6, t, { a: 'middle', s: 14, f: '#333', c: 'wl' }) + T(gp.tx, AT + 23, 'not drawn', { a: 'middle', s: 14, f: '#333', c: 'wl', i: 1 });
+    });
+    /* ---- HIT box, CPU box ---- */
+    var hbL = W - 259, hbR = W - 145, hbX = (hbL + hbR) / 2;
+    function hitBox() {
+      if (Hd) return '<rect class="bx" x="' + hbL + '" y="' + HBT + '" width="' + (hbR - hbL) + '" height="' + (HBB - HBT) + '" rx="6" fill="#fff8d6" stroke="#6b5500" stroke-width="2.5"/>' + T(hbX, HBT + 17, 'HIT = ?', { a: 'middle', w: 800, s: 14 });
+      if (hitOn) return '<rect class="bx" x="' + hbL + '" y="' + HBT + '" width="' + (hbR - hbL) + '" height="' + (HBB - HBT) + '" rx="6" fill="' + SOFT + '" stroke="' + ACT + '" stroke-width="4"/>' + T(hbX, HBT + 17, 'HIT = 1', { a: 'middle', w: 800, s: 14 });
+      return '<rect class="bx" x="' + hbL + '" y="' + HBT + '" width="' + (hbR - hbL) + '" height="' + (HBB - HBT) + '" rx="6" fill="url(#hwmp)" stroke="#111" stroke-width="2.5" stroke-dasharray="7,4"/>' + T(hbX, HBT + 17, 'HIT = 0 (miss)', { a: 'middle', w: 800, s: 14 });
+    }
+    var dataXs = cols.map(function (c) { return c.dX; }), ox, oy;
+    if (multi) {
+      var mxL = dataXs[0] - 34, mxR = dataXs[n - 1] + 34, SL = 14, mcx = (mxL + mxR) / 2;
+      var edgeR = function (y) { return mxR - SL * (y - MT) / (MB - MT); };
+      cols.forEach(function (c) {
+        var on = hitWay === c.w;
+        s += wire([[c.dX, RB], [c.dX, MT]], KW(on)) + T(c.dX - 8, DLY, 'Way ' + c.w + ' data', { a: 'end', w: 700, c: 'wl', f: on ? '#8a3d05' : '#333' });
+      });
+      var selY = MT + 20;
+      if (g.ways > 2) {
+        cols.forEach(function (c) { s += wire([[c.ax, AB], [c.ax, BUSY - 2]], KW(c.hOn), false); });
+        s += wire([[first.ax, BUSY], [ORX, BUSY], [ORX, ORT + 7]], 'bus', true, dataXs.map(function (x) { return [x, BUSY]; }));
+        cols.forEach(function (c) { s += dot(c.ax, BUSY, c.hOn ? 1 : 'bus'); });
+        var brX = mxR + 18;
+        s += slash((brX + ORX - 28) / 2 + 6, BUSY, g.ways, false) + dot(brX, BUSY, 'bus') + wire([[brX, BUSY], [brX, selY], [edgeR(selY), selY]], 'bus');
+      } else {
+        var c0 = cols[0], c1 = cols[1], b1 = mxR + 18;
+        s += wire([[c1.ax, AB], [c1.ax, HYU], [ORX + 10, HYU], [ORX + 10, ORT + 6]], KW(c1.hOn), true, dataXs.filter(function (x) { return x > c1.ax; }).map(function (x) { return [x, HYU]; }));
+        s += wire([[c0.ax, AB], [c0.ax, HYL], [ORX - 10, HYL], [ORX - 10, ORT + 6]], KW(c0.hOn), true, dataXs.filter(function (x) { return x > c0.ax; }).map(function (x) { return [x, HYL]; }).concat([[b1, HYL]]));
+        s += dot(b1, HYU, KW(c1.hOn)) + wire([[b1, HYU], [b1, selY], [edgeR(selY), selY]], KW(c1.hOn));
+      }
+      s += '<path class="bx" d="M' + (ORX - 28) + ',' + ORT + ' Q' + ORX + ',' + (ORT + 12) + ' ' + (ORX + 28) + ',' + ORT + ' Q' + (ORX + 28) + ',' + (ORT + 24) + ' ' + ORX + ',' + ORB + ' Q' + (ORX - 28) + ',' + (ORT + 24) + ' ' + (ORX - 28) + ',' + ORT + ' Z" fill="#fff" stroke="#111" stroke-width="2"/>' + T(ORX, ORT + 24, 'OR', { a: 'middle', w: 800, s: 14 });
+      s += wire([[ORX, ORB], [ORX, HBT]], KW(hitOn)) + hitBox();
+      /* way-select MUX */
+      s += '<path class="bx" d="M' + mxL.toFixed(1) + ',' + MT + ' L' + mxR.toFixed(1) + ',' + MT + ' L' + (mxR - SL).toFixed(1) + ',' + MB + ' L' + (mxL + SL).toFixed(1) + ',' + MB + ' Z" fill="#fff" stroke="#111" stroke-width="2"/>';
+      cols.forEach(function (c) { s += T(c.dX, MT + 15, String(c.w), { a: 'middle', s: 14, w: 800, f: hitWay === c.w ? '#8a3d05' : '#111' }); });
+      s += T(mcx, MT + 32, 'Way-select MUX (' + g.ways + ':1)', { a: 'middle', w: 800 });
+      ox = Math.max(mxL + SL + 26, Math.min(mcx, mxL + 150)); oy = MB;
+    } else {
+      var c = cols[0];
+      s += wire([[c.ax, AB], [c.ax, BUSY], [hbX, BUSY], [hbX, HBT]], KW(c.hOn), true, [[c.dX, BUSY]]) + hitBox();
+      ox = c.dX; oy = RB;
+    }
+    /* ---- data path to the CPU ---- */
+    var dOn = KW(hitOn && !store), wmL = 0, wmR = 0;
+    var dataEnd = CPUL;
+    if (word) {
+      wmL = Math.max(ox + 150, Math.min(W - 440, ox + 260)); wmR = wmL + 140;
+      if (wmR > hbL - 14) { wmR = hbL - 14; wmL = wmR - 140; }
+      s += wire([[ox, oy], [ox, OUTY], [wmL, OUTY]], dOn, true, dm ? [] : []);
+      s += '<path class="bx" d="M' + wmL + ',' + (OUTY - 15) + ' L' + wmR + ',' + (OUTY - 10) + ' L' + wmR + ',' + (OUTY + 10) + ' L' + wmL + ',' + (OUTY + 15) + ' Z" fill="#fff" stroke="#111" stroke-width="2"/>' + T((wmL + wmR) / 2, OUTY + 5, 'Word MUX (' + g.words + ':1)', { a: 'middle', w: 800, s: 14 });
+      s += wire([[wmR, OUTY], [dataEnd, OUTY]], dOn);
+      /* word select: the upper bits of the block offset */
+      var wsx = pos['Block offset'][0] + pos['Block offset'][1] / 2, wmx = (wmL + wmR) / 2;
+      s += '<g class="wsel">' + wire([[wsx, BARB], [wsx, WSY], [WSX, WSY], [WSX, SELY], [wmx, SELY], [wmx, OUTY + 13]], KW(1)) + '</g>';
+      s += T(wsx + 36, WSY - 7, 'word select = <tspan class="mono">' + Q(row.word) + '</tspan> (offset bits ' + (g.ob - 1) + ':2)', { w: 700, c: 'wl' }) + slash(wsx + 20, WSY, g.wbits, false);
+      s += T(wmL - 16, OUTY + 22, (dm ? 'block' : (Hd ? 'Way ?' : (hitOn ? 'Way ' + hitWay : 'no way')) + ' data'), { a: 'end', s: 14, w: 700, c: 'wl', f: dOn === 1 ? '#8a3d05' : '#333' }) + slash(Math.max(ox + 22, wmL - 16 - 124), OUTY, m.dataBits, false, false);
+      s += slash((wmR + dataEnd) / 2 - 12, OUTY, 32, false, false);
+      s += T((wmR + dataEnd) / 2 + 4, OUTY + 22, 'word', { s: 14, w: 700, c: 'wl' });
+    } else {
+      s += wire([[ox, oy], [ox, OUTY], [dataEnd, OUTY]], dOn);
+      s += T(ox + 46, OUTY + 22, (dm ? 'block' : (Hd ? 'Way ?' : (hitOn ? 'Way ' + hitWay : 'no way')) + ' data') + ' = one word', { s: 14, w: 700, c: 'wl', f: dOn === 1 ? '#8a3d05' : '#333' }) + slash(ox + 24, OUTY, 32, false, false);
+    }
+    model.dataOn = Hd ? '?' : (hitOn && !store ? 1 : 0);
+    var cpuTxt = Hd ? '?' : (hitOn ? (store ? 'sends data' : 'receives word') : 'waits (stall)');
+    s += wire([[hbR, (HBT + HBB) / 2], [CPUL, (HBT + HBB) / 2]], KW(hitOn));
+    s += '<rect class="bx cpu" x="' + CPUL + '" y="' + CPUT + '" width="' + (CPUR - CPUL) + '" height="' + (CPUB - CPUT) + '" rx="6" fill="' + (hitOn ? SOFT : '#fff') + '" stroke="' + (hitOn ? ACT : '#111') + '" stroke-width="' + (hitOn ? 4 : 2.2) + '"/>' +
+      T((CPUL + CPUR) / 2, CPUT + 20, 'CPU', { a: 'middle', w: 800, s: 16 }) + T((CPUL + CPUR) / 2, CPUT + 38, cpuTxt, { a: 'middle', s: 14, w: 600 });
+    model.cpu = cpuTxt;
+    model.geom = { cpu: [CPUL, CPUT, CPUR, CPUB], wsx: word ? WSX : null, sely: word ? SELY : null };
+    /* store data: from the CPU into the selected set */
+    var txtTop = RY + 4;
+    if (store) {
+      var sOn = Hd ? 'n' : (row.kind === 'bypass' ? 0 : 1), sxx = (CPUL + CPUR) / 2 + 20;
+      s += wire([[sxx, CPUT], [sxx, rowMid], [frameR, rowMid]], sOn, true);
+      s += T(frameR + 24, rowMid - 9, 'store data from CPU', { s: 14, w: 700, c: 'wl', f: sOn === 1 ? '#8a3d05' : '#222' });
+      txtTop = rowMid + 14;
+      model.storeOn = Hd ? '?' : (sOn === 1 ? 1 : 0);
+    }
+    /* ---- what happens after the lookup (text in the free area on the right) ----
+       The text is never cut in the middle: if the full wording does not fit, a shorter wording is used. */
+    var tx0 = frameR + 24, txR = (store ? (CPUL + CPUR) / 2 + 20 - 16 : (word ? WSX - 16 : W - 10)), blk = range(cfg, row.base), where = dm ? 'set ' + row.set : 'Way ' + row.way;
+    var ty = txtTop + 12, maxLines = Math.floor((BUSY - 20 - ty) / 18) + 1;
+    function sideText(tier) {
+      var out = [];
+      function add(t, bold) { wrapW(t, txR - tx0, 14.5, bold).forEach(function (l) { out.push([l, bold]); }); }
+      if (Hd) { add('After the lookup: ?', true); add(tier ? 'Predict the result.' : 'Predict hit or miss, the way and what is replaced.', false); }
+      else if (row.kind === 'hit') {
+        add('HIT' + (dm ? '' : ' in Way ' + row.way), true);
+        if (!store) add(tier < 2 ? 'The CPU receives the word at ' + hex(row.addr) + '.' : 'The CPU receives the word.', false);
+        else add(wbk ? (tier < 2 ? 'The word is written in the cache: D = 1. DRAM is not written.' : 'Word written in the cache: D = 1.') : (tier < 2 ? 'The word is written in the cache and in DRAM.' : 'Word written in cache and DRAM.'), false);
+      } else if (row.kind === 'bypass') {
+        add('MISS: store, not loaded', true); add(tier < 2 ? 'No-write-allocate: the word goes straight to DRAM. The cache does not change.' : 'The word goes straight to DRAM.', false);
+      } else {
+        add(tier < 2 ? 'MISS: the CPU waits (stall)' : 'MISS (stall)', true);
+        var t = tier < 2 ? 'Block ' + blk + ' comes from DRAM into ' + where : 'Block ' + blk + ' goes into ' + where;
+        if (tier === 3 && row.fill !== 'empty') t = 'Block ' + blk + ' replaces block ' + range(cfg, row.evBase) + ' in ' + where + (wbk ? (row.evDirty ? ' (D = 1).' : ' (D = 0).') : '.');
+        else if (row.fill === 'empty') t += dm ? ' (empty).' : ' (empty way).';
+        else t += ', replacing block ' + range(cfg, row.evBase) + (wbk ? (row.evDirty ? (tier < 2 ? ' (D = 1: written back first).' : ' (D = 1).') : (tier < 2 ? ' (D = 0: no write-back).' : ' (D = 0).')) : '.');
+        add(t, false);
+        if (store) add(wbk ? (tier < 2 ? 'Then the store writes the word: D = 1.' : 'The store then sets D = 1.') : (tier < 2 ? 'Then the store writes the word in the cache and in DRAM.' : 'Then the word is stored.'), false);
+      }
+      if (multi && !cellsHidden && tier < 3) {
+        var ri = C.replInfo(cfg, d.before, row.set), rt, nx = ri.empty >= 0 ? 'next block goes to empty Way ' + ri.empty : 'next victim Way ' + ri.victim;
+        if (ri.type === 'lrubit') rt = 'LRU bit = ' + ri.bit;
+        else if (ri.type === 'lru') rt = 'LRU: least recently used = ' + (ri.order.length === g.ways ? 'Way ' + ri.order[g.ways - 1] : 'none yet');
+        else if (ri.type === 'fifo') rt = 'FIFO: loaded earliest = ' + (ri.order.length ? 'Way ' + ri.order[0] : 'none yet');
+        else rt = 'Random';
+        add(tier === 0 ? 'Before: ' + rt + '; ' + nx + '.' : 'Before: ' + nx + '.', false);
+      }
+      return out;
+    }
+    var lines = sideText(0), tier = 0;
+    while (lines.length > maxLines && tier < 3) { tier++; lines = sideText(tier); }
+    model.sideText = lines.map(function (l) { return l[0]; }).join(' '); model.sideTier = tier; model.sideFits = lines.length <= maxLines ? 1 : 0;
+    lines.slice(0, maxLines).forEach(function (l, k2) { s += T(tx0, ty + 18 * k2, esc(l[0]), { s: 14.5, w: l[1] ? 800 : 400, c: 'wl out' }); });
+    /* ---- legend ---- */
+    var lg = [], ly = 361;
+    if (multi) {
+      lg.push('H<tspan dy="3" font-size="11">i</tspan><tspan dy="-3"> = CMP</tspan><tspan dy="3" font-size="11">i</tspan><tspan dy="-3"> AND V</tspan><tspan dy="3" font-size="11">i</tspan>');
+      lg.push('CMP<tspan dy="3" font-size="11">i</tspan><tspan dy="-3"> = tag comparator of</tspan>');
+      lg.push('Way i: 1 if stored tag =');
+      lg.push('address tag');
+    } else { lg.push('HIT = (stored tag ='); lg.push('address tag) AND V'); ly = 410; }
+    if (dm && ox < 250) lg = [];
+    if (multi) lg.push(g.ways === 2 ? 'MUX select = H1' : 'MUX select = H0\u2013H' + (g.ways - 1));
+    lg.forEach(function (l, k2) { s += T(10, ly + 19 * k2, l, { s: 14, w: 600, c: 'wl' }); });
+    s += '</svg>';
+    /* ---- the HIT equation (one line of the page) ---- */
+    var eq;
+    if (Hd) eq = 'HIT = ?';
+    else if (dm) {
+      var e0 = m.ways[0];
+      eq = 'HIT = tag match AND V = (' + (e0.v ? hex(e0.tag) : 'unknown') + ' = ' + hex(row.tag) + ') AND ' + e0.v + ' = <b>' + m.hit + '</b>' + (m.hit ? '' : ' (miss)');
+    } else if (g.ways <= 4) {
+      var hs = [], vs = []; for (i = 0; i < g.ways; i++) { hs.push('H' + i); vs.push(m.ways[i].h); }
+      eq = 'HIT = ' + hs.join(' OR ') + ' = ' + vs.join(' OR ') + ' = <b>' + m.hit + '</b>' + (m.hit ? ' (Way ' + m.hitWay + ')' : ' (miss)');
+    } else {
+      eq = 'HIT = H0 OR H1 OR ... OR H' + (g.ways - 1) + ' = <b>' + m.hit + '</b>' + (m.hit ? ' (only H' + m.hitWay + ' = 1)' : ' (miss: every H is 0)');
+    }
+    var note = (!Hd && anyUnknown) ? 'Empty way: V = 0, so H = 0 whatever the unknown stored tag is' + (shortUnknown ? ' ("0 or 1")' : '') : '';
+    return { svg: s.replace('<svg ', '<svg data-model="' + esc(JSON.stringify(model)).replace(/"/g, '&quot;') + '" '), eq: eq, note: note, model: model, W: W, H: H };
+  }
+  return { draw: draw, chooseWays: chooseWays };
+})();
+</script>
+<script>
+/* Cache Design Simulator: page logic. Reads CacheCore results and draws every view. It never simulates by itself. */
+(function () {
+  'use strict';
+  var C = CacheCore, hex = C.hex, $ = function (id) { return document.getElementById(id); };
+  var DASH = '—', NDASH = '–', TIMES = '×', ARROW = '→', DOT = ' · ';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ---------- examples ---------- */
+  function loop(op, base, n, passes, stride, name) {
+    var out = [], p, i; for (p = 0; p < passes; p++) for (i = 0; i < n; i++) out.push(op + ' ' + hex(base + 4 * stride * i) + '  # ' + name + '[' + (i * stride) + ']');
+    return out;
+  }
+  var PRESETS = [
+    { name: 'Conflict pair', cfg: { ways: 1, blocks: 16, bsize: 4 },
+      code: ['// int X[3] at 0x40, int Y at 0x80: X[0] and Y map to the same set (set 0)', '// reads: X[0], X[1], X[0], X[1], Y, X[2], X[0], X[2]'],
+      text: ['load 0x40', 'load 0x44', 'load 0x40', 'load 0x44', 'load 0x80', 'load 0x48', 'load 0x40', 'load 0x48'].join('\n') },
+    { name: 'Thrashing', cfg: { ways: 1, blocks: 16, bsize: 4 },
+      code: ['// X at 0x40 and Y at 0x80: both map to set 0', 'for (i = 0; i < 4; i++) { a = X; b = Y; }'],
+      text: ['load 0x40', 'load 0x80', 'load 0x40', 'load 0x80', 'load 0x40', 'load 0x80', 'load 0x40', 'load 0x80'].join('\n') },
+    { name: 'Spatial locality', cfg: { ways: 1, blocks: 16, bsize: 16 }, code: ['// int A[16] at 0x1000', 'for (i = 0; i < 16; i++) x = A[i];'], text: loop('load', 0x1000, 16, 1, 1, 'A').join('\n') },
+    { name: 'Temporal locality', cfg: { ways: 1, blocks: 16, bsize: 4 }, code: ['// int A[4] at 0x2000; the same 4 words are read 3 times', 'for (p = 0; p < 3; p++) for (i = 0; i < 4; i++) x = A[i];'], text: loop('load', 0x2000, 4, 3, 1, 'A').join('\n') },
+    { name: 'Capacity misses', cfg: { ways: 'FA', blocks: 4, bsize: 4 }, code: ['// int A[6] at 0x100; 6 blocks, cache holds 4', 'for (p = 0; p < 2; p++) for (i = 0; i < 6; i++) x = A[i];'], text: loop('load', 0x100, 6, 2, 1, 'A').join('\n') },
+    { name: 'Two arrays in conflict', cfg: { ways: 1, blocks: 16, bsize: 16 },
+      code: ['// int A[8] at 0x1000, int B[8] at 0x1100: A[i] and B[i] map to the same set', 'for (i = 0; i < 8; i++) sum += A[i] + B[i];   // sum in a register'],
+      text: (function () { var o = [], i; for (i = 0; i < 8; i++) o.push('load ' + hex(0x1000 + 4 * i) + '  # A[' + i + ']', 'load ' + hex(0x1100 + 4 * i) + '  # B[' + i + ']'); return o.join('\n'); })() },
+    { name: 'Write-through vs write-back', cfg: { ways: 1, blocks: 16, bsize: 16 },
+      code: ['// int X[4] at 0x2000, int Y[1] at 0x2100', 'for (p = 0; p < 2; p++) for (i = 0; i < 4; i++) X[i] = X[i] + 1;', 'y = Y[0];'],
+      text: (function () { var o = [], p, i; for (p = 0; p < 2; p++) for (i = 0; i < 4; i++) o.push('load ' + hex(0x2000 + 4 * i) + '  # X[' + i + ']', 'store ' + hex(0x2000 + 4 * i) + '  # X[' + i + ']'); o.push('load 0x2100  # Y[0]'); return o.join('\n'); })() },
+    { name: 'Large stride', cfg: { ways: 1, blocks: 16, bsize: 16 }, code: ['// int A[64] at 0x1000; every 4th element', 'for (i = 0; i < 64; i += 4) x = A[i];'], text: loop('load', 0x1000, 16, 1, 4, 'A').join('\n') }
+  ];
+  /* order in the list of examples (indexes of PRESETS); the first one, Temporal locality, is loaded when the page opens */
+  var ORDER = [3, 2, 7, 0, 1, 5, 4, 6], FIRST = ORDER[0];
+  /* C code of a list made by "Create access list" (same shape as the codes of the examples; int = 4 bytes).
+     inp = the builder boxes, text = the list that the builder made (its first lines give the start addresses) */
+  function ordinal(n) { var t = n % 100, u = n % 10; return n + (t >= 11 && t <= 13 ? 'th' : u === 1 ? 'st' : u === 2 ? 'nd' : u === 3 ? 'rd' : 'th'); }
+  function builderCode(inp, text) {
+    var n = parseInt(inp.count, 10), ps = parseInt(inp.passes, 10), st = parseInt(inp.stride, 10), three = inp.kind === 'three';
+    var first = C.parseList(text.split('\n').slice(0, 3).join('\n')).acc, size = n * st;
+    var decl = (three ? ['A', 'B', 'C'] : ['A']).map(function (nm, k) { return 'int ' + nm + '[' + size + '] at ' + hex(first[k].addr); }).join(', ');
+    var notes = []; if (st > 1) notes.push('every ' + ordinal(st) + ' element'); if (ps > 1) notes.push(ps + ' passes');
+    var loop = (ps > 1 ? 'for (p = 0; p < ' + ps + '; p++) ' : '') + 'for (i = 0; i < ' + size + '; ' + (st > 1 ? 'i += ' + st : 'i++') + ') ';
+    return ['// ' + decl + (notes.length ? '; ' + notes.join(', ') : ''), loop + (three ? 'C[i] = A[i] + B[i];' : inp.op === 'store' ? 'A[i] = x;' : 'x = A[i];')];
+  }
+  var HOW = 'The simulator runs a fully associative LRU cache of the same size beside the real cache. Cold: the block was never loaded into the cache. Conflict: that fully associative cache still holds the block, so only the placement in sets caused the miss. Capacity: it has replaced the block too.';
+  var KIND = { hit: 'HIT', cold: 'COLD MISS', conf: 'CONFLICT MISS', cap: 'CAPACITY MISS', bypass: 'STORE MISS, not loaded' };
+  var RCLS = { hit: 'r-hit', cold: 'r-cold', conf: 'r-conf', cap: 'r-cap', bypass: 'r-byp' };
+  var REPL_NAME = { LRU: 'LRU', FIFO: 'FIFO', RANDOM: 'Random' };
+  var SPEED = [1800, 1100, 650, 320, 120];
+
+  /* ---------- state ---------- */
+  var S = { cfg: { ways: 1, blocks: 16, bsize: 4, repl: 'LRU', wb: true, alloc: true }, text: '', acc: [], sim: null, k: 0,
+    hide: false, revealed: true, view: 'table', tab: 'access', bps: {}, timer: null, focus: false, both: false, preset: 0, msg: '',
+    amat: { levels: 1, own: false }, code: null, built: null, polAdv: false, amatAdv: false, how: false, note: '', labels: null, cmpKey: '', cmp: null, editing: false };
+  function hid() { return S.hide && S.k > 0 && !S.revealed; }
+  function g() { return S.sim.g; }
+  function rng(base) { return hex(base) + NDASH + hex(base + S.cfg.bsize - 1); }
+  function accTxt(a) { return a.op + ' ' + hex(a.addr); }
+  function N(n) { return C.group(n); }
+  function plural(n, w) { return N(n) + ' ' + w + (n === 1 ? '' : (/s$/.test(w) ? 'es' : 's')); }
+
+  /* labels typed after # : address -> {label, i = number of the first access that carries it} */
+  function buildLabels() {
+    var m = new Map(); S.acc.forEach(function (a, i) { if (a.label && !m.has(a.addr)) m.set(a.addr, { label: a.label, i: i + 1 }); }); S.labels = m;
+  }
+  function blockLabel(base, upto) {
+    var first = '', last = '', a, e;
+    for (a = base; a < base + S.cfg.bsize; a += 4) { e = S.labels.get(a); if (e && e.i <= upto) { if (!first) first = e.label; last = e.label; } }
+    return first ? (first === last ? first : first + NDASH + last) : '';
+  }
+
+  /* ---------- loading ---------- */
+  function simulate() { S.sim = C.simulate(S.cfg, S.acc); S.cmp = null; }
+  function loadList(text, acc) {
+    S.text = text; S.acc = acc; S.bps = {}; S.note = ''; buildLabels(); simulate(); S.k = 0; S.revealed = true; stopPlay();
+    S.maxAddr = 0; S.maxOp = 4; acc.forEach(function (a) { if (a.addr > S.maxAddr) S.maxAddr = a.addr; if (a.op.length > S.maxOp) S.maxOp = a.op.length; });
+  }
+  function loadPreset(i) {
+    var p = PRESETS[i]; S.preset = i; S.code = p.code;
+    S.cfg = { ways: p.cfg.ways, blocks: p.cfg.blocks, bsize: p.cfg.bsize, repl: 'LRU', wb: true, alloc: true };
+    loadList(p.text, C.parseList(p.text).acc); S.msg = '';
+  }
+  function setCfg(key, val) {
+    var n = { ways: S.cfg.ways, blocks: S.cfg.blocks, bsize: S.cfg.bsize, repl: S.cfg.repl, wb: S.cfg.wb, alloc: S.cfg.alloc }; n[key] = val;
+    var bad = C.checkConfig(n);
+    if (bad) { S.msg = 'Not available: ' + bad; render(); return; }
+    S.cfg = n; S.msg = ''; S.note = ''; simulate(); stopPlay();
+    if (S.hide && S.k > 0) S.revealed = false;
+    render();
+  }
+
+  /* ---------- stepping ---------- */
+  function goTo(k, shown) { S.note = ''; S.k = Math.max(0, Math.min(S.sim.n, k)); S.revealed = !S.hide || S.k === 0 || !!shown; render(); }
+  function next() { S.note = ''; if (hid()) { S.revealed = true; render(); } else if (S.k < S.sim.n) goTo(S.k + 1); }
+  function prev() { if (S.k > 0) goTo(S.k - 1, true); }
+  function nextStop(from) { var k; for (k = from + 1; k <= S.sim.n; k++) if (S.bps[k]) return k; return S.sim.n; }
+  function bpNote() { if (S.bps[S.k] && S.k > 0) S.note = 'Stopped at the breakpoint on access ' + S.k + (S.k < S.sim.n ? '. Press Play or Run to end to continue.' : '.'); }
+  function runToStop() { stopPlay(); goTo(nextStop(S.k)); bpNote(); if (S.note) render(); }
+  function stopPlay() { if (S.timer) { clearInterval(S.timer); S.timer = null; } }
+  function play() {
+    if (S.timer) { stopPlay(); render(); return; }
+    if (S.hide || S.k >= S.sim.n) return;
+    S.note = '';
+    S.timer = setInterval(function () {
+      if (S.k >= S.sim.n) { stopPlay(); render(); return; }
+      S.k++; S.revealed = true;
+      if (S.k >= S.sim.n || S.bps[S.k]) { stopPlay(); bpNote(); }
+      render();
+    }, SPEED[+$('speed').value]);
+    render();
+  }
+
+  /* ---------- virtual lists: only the visible rows are in the page ---------- */
+  function rowPx() { return parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5; }
+  function VList(el, rowHtml) {
+    this.el = el; this.rowHtml = rowHtml; this.count = 0;
+    el.innerHTML = '<div class="vpad"><div class="vwin"></div></div>';
+    this.pad = el.firstChild; this.win = this.pad.firstChild;
+    var self = this; el.addEventListener('scroll', function () { self.paint(); });
+  }
+  VList.prototype.set = function (count) { this.count = count; this.pad.style.height = (count * rowPx()) + 'px'; this.paint(); };
+  VList.prototype.paint = function () {
+    var rh = rowPx(), first = Math.max(0, Math.floor(this.el.scrollTop / rh) - 4), n = Math.ceil((this.el.clientHeight || 300) / rh) + 8, out = '', i;
+    for (i = first; i < Math.min(this.count, first + n); i++) out += this.rowHtml(i);
+    this.win.style.top = (first * rh) + 'px'; this.win.innerHTML = out;
+  };
+  VList.prototype.show = function (i) {
+    var rh = rowPx(), top = i * rh, h = this.el.clientHeight;
+    if (top < this.el.scrollTop) this.el.scrollTop = top; else if (top + rh > this.el.scrollTop + h) this.el.scrollTop = top + rh - h;
+    this.paint();
+  };
+  var listV, traceV;
+
+  /* ---------- top bar ---------- */
+  function advPol() { var p = []; if (g().ways > 1 && S.cfg.repl !== 'LRU') p.push(REPL_NAME[S.cfg.repl]); if (!S.cfg.alloc) p.push('no-write-allocate'); return p; }
+  function polLabel() {
+    var a = advPol();
+    return 'Policies: ' + (S.cfg.wb ? 'Write-back' : 'Write-through') + (a.length ? ' + Advanced' : '') + ' ▾';
+  }
+  function advToggle(id, open, inUse, hint) {
+    $(id + 'T').setAttribute('aria-expanded', open ? 'true' : 'false'); $(id + 'A').innerHTML = open ? '&#9662;' : '&#9656;'; $(id).hidden = !open;
+    $(id + 'N').textContent = inUse.length ? '(in use: ' + inUse.join(', ') + ')' : (open ? '' : hint);
+    $(id + 'T').classList.toggle('inuse', inUse.length > 0);
+    $(id + 'T').title = inUse.length ? 'An advanced option is in use, so this part stays open' : (open ? 'Close the advanced options' : 'Show the advanced options');
+  }
+  function seg(el, items, cur, attr) {
+    el.innerHTML = items.map(function (it) {
+      return '<button type="button" data-' + attr + '="' + it.v + '" aria-pressed="' + (it.v === cur ? 'true' : 'false') + '"' + (it.off ? ' aria-disabled="true"' : '') + ' title="' + esc(it.off || it.t || '') + '">' + it.n + '</button>';
+    }).join('');
+  }
+  function renderTop() {
+    var sel = $('preset'), o = ORDER.map(function (i) { var p = PRESETS[i]; return '<option value="' + i + '"' + (i === S.preset ? ' selected' : '') + '>Example: ' + p.name + '</option>'; }).join('');
+    if (S.preset < 0) o += '<option value="-1" selected>Your own list</option>';
+    sel.innerHTML = o;
+    sel.title = (S.preset < 0 ? 'Your own list' : 'Example: ' + PRESETS[S.preset].name) + '. Choose an example: an access list with a cache that shows the idea';
+    seg($('segOrg'), C.ORGS.map(function (w) { return { v: String(w), n: C.ORG_NAME[w], off: C.orgReason(w, S.cfg.blocks), t: w === 1 ? 'One block per set' : (w === 'FA' ? 'One set: a block can go in any way' : w + ' blocks (ways) per set') }; }), String(S.cfg.ways), 'org');
+    $('selBlocks').innerHTML = C.BLOCKS.map(function (b) {
+      var r = C.orgReason(S.cfg.ways, b);
+      return '<option value="' + b + '"' + (b === S.cfg.blocks ? ' selected' : '') + (r ? ' disabled' : '') + '>Blocks: ' + b + (r ? ' (' + C.ORG_NAME[S.cfg.ways] + ' needs ' + (2 * S.cfg.ways) + ' or more)' : '') + '</option>';
+    }).join('');
+    $('selBsize').innerHTML = C.BSIZES.map(function (b) { return '<option value="' + b + '"' + (b === S.cfg.bsize ? ' selected' : '') + '>Block size: ' + b + ' bytes' + (b === 4 ? ' (1 word)' : ' (' + (b / 4) + ' words)') + '</option>'; }).join('');
+    $('btnPol').textContent = polLabel(); $('btnPol').classList.toggle('advOn', advPol().length > 0); $('btnPol').title = advPol().length ? 'Advanced options in use: ' + advPol().join(', ') : 'Write policy and advanced options';
+    advToggle('polAdv', S.polAdv || advPol().length > 0, advPol(), '(replacement policy, store-miss policy)');
+    var dm = g().ways === 1, why = 'Direct-mapped: every block has only one place, so no replacement policy is needed';
+    seg($('segRepl'), [{ v: 'LRU', n: 'LRU', off: dm && why }, { v: 'FIFO', n: 'FIFO', off: dm && why }, { v: 'RANDOM', n: 'Random', off: dm && why }], dm ? '' : S.cfg.repl, 'repl');
+    $('pnRepl').textContent = dm ? 'Not needed: in a direct-mapped cache every block has only one place.' :
+      (S.cfg.repl === 'LRU' ? 'LRU: replace the way that was used least recently.' : S.cfg.repl === 'FIFO' ? 'FIFO: replace the way that was loaded earliest. A hit does not change the order.' : 'Random: replace a way picked by a fixed random sequence (the same on every run).') + ' An empty way is always filled first, lowest number first.';
+    seg($('segWrite'), [{ v: 'wt', n: 'Write-through' }, { v: 'wb', n: 'Write-back' }], S.cfg.wb ? 'wb' : 'wt', 'write');
+    $('pnWrite').innerHTML = S.cfg.wb ? '<b class="lead">Write-back:</b> a store changes only the cache and sets the dirty bit (D = 1). A dirty block is written to DRAM when it is replaced.' : '<b class="lead">Write-through:</b> every store writes the word in the cache and also in DRAM. No dirty bit is needed.';
+    seg($('segAlloc'), [{ v: 'alloc', n: 'Write-allocate' }, { v: 'noalloc', n: 'No-write-allocate' }], S.cfg.alloc ? 'alloc' : 'noalloc', 'alloc');
+    $('pnAlloc').innerHTML = S.cfg.alloc ? '<b class="lead">Write-allocate:</b> on a store miss, the block is first loaded from DRAM into the cache, and then the store writes to it.' : '<b class="lead">No-write-allocate:</b> on a store miss, the word is written straight to DRAM. The block is not loaded and the cache does not change.';
+    $('btnHide').setAttribute('aria-pressed', S.hide ? 'true' : 'false'); $('hideTxt').textContent = S.hide ? 'Outputs hidden' : 'Hide outputs';
+    var G = g(), geo = $('geo');
+    var shownMsg = S.msg || S.note;
+    if (shownMsg) { geo.className = 'geo msg'; geo.textContent = shownMsg; }
+    else {
+      geo.className = 'geo';
+      geo.textContent = plural(G.sets, 'set') + ' ' + TIMES + ' ' + plural(G.ways, 'way') + ' ' + TIMES + ' ' + S.cfg.bsize + ' bytes = ' + N(G.bytes) + ' bytes of data';
+    }
+    geo.title = shownMsg ? shownMsg : geo.textContent + DOT + 'Replacement: ' + (dm ? 'not needed' : REPL_NAME[S.cfg.repl]) + DOT + (S.cfg.wb ? 'write-back' : 'write-through') + DOT + (S.cfg.alloc ? 'write-allocate' : 'no-write-allocate');
+  }
+
+  /* ---------- CPU -> cache -> DRAM strip ---------- */
+  function dramParts(row, long) {
+    var p = [];
+    if (row.wback) p.push(long ? 'write back ' + rng(row.evBase) : 'write-back');
+    if (row.bread) p.push(long ? 'read ' + rng(row.base) : 'read block');
+    if (row.wword) p.push(long ? 'write word ' + hex(row.addr) : 'write word');
+    return p;
+  }
+  /* one arrow of the strip: a label with a shaft and a polygon head; dir 'to' points right, 'from' points left */
+  function arrow(label, dir, cls, id) {
+    var head = '<svg class="hd" viewBox="0 0 9 10" aria-hidden="true"><polygon points="' + (dir === 'from' ? '9,0 0,5 9,10' : '0,0 9,5 0,10') + '"/></svg>', shaft = '<span class="sh"></span>';
+    return '<span class="a2 ' + dir + ' ' + cls + '"' + (id ? ' data-a="' + id + '"' : '') + '><span class="t">' + label + '</span><span class="ln">' + (dir === 'from' ? head + shaft : shaft + head) + '</span></span>';
+  }
+  /* the traffic between the cache and DRAM for one access: [{id, dir, label}] in the order it happens */
+  function dramArrows(row, long) {
+    var a = [];
+    if (row.wback) a.push({ id: 'wback', dir: 'to', label: 'write-back' + (long ? ' ' + rng(row.evBase) : '') });
+    if (row.bread) { a.push({ id: 'request', dir: 'to', label: 'request' }); a.push({ id: 'block', dir: 'from', label: 'block' + (long ? ' ' + rng(row.base) : '') }); }
+    if (row.wword) a.push({ id: 'wword', dir: 'to', label: 'write word' });
+    return a;
+  }
+  function renderStrip(d, H) {
+    var s, row = d.row;
+    function between(list) {       /* arrows to DRAM in the upper lane, the block that comes back in the lower lane */
+      var to = list.filter(function (x) { return x.dir === 'to'; }), from = list.filter(function (x) { return x.dir === 'from'; });
+      return '<span class="lanes"><span class="lane">' + to.map(function (x) { return arrow(x.label, 'to', x.cls || 'on', x.id); }).join('') + '</span>' +
+        (from.length ? '<span class="lane">' + from.map(function (x) { return arrow(x.label, 'from', 'on', x.id); }).join('') + '</span>' : '') + '</span>';
+    }
+    if (!row) {
+      s = '<span class="box">CPU</span>' + arrow('physical address', 'to', 'idle top') + '<span class="box">Cache <small>empty</small></span>' + between([{ dir: 'to', label: 'not used', cls: 'idle', id: 'none' }]) + '<span class="box">DRAM</span>';
+    } else {
+      var a = S.acc[d.k - 1], miss = row.kind !== 'hit', da = H ? [] : dramArrows(row, !(S.msg || S.note)), lab = a.label ? ' (' + esc(shortLabel(a.label)) + ')' : '';
+      s = '<span class="box on">CPU <small class="acc-in">' + accTxt(a) + lab + '</small></span>' + arrow('physical address', 'to', 'on top') +
+        (H ? '<span class="box q">Cache <small>?</small></span>' + between([{ dir: 'to', label: '?', cls: 'q', id: 'hidden' }]) + '<span class="box">DRAM</span>'
+          : '<span class="box on">Cache <small>' + (miss ? 'MISS' : 'HIT') + '</small></span>' + between(da.length ? da : [{ dir: 'to', label: 'not used', cls: 'idle', id: 'none' }]) + '<span class="box' + (da.length ? ' on' : '') + '">DRAM</span>');
+    }
+    $('strip').innerHTML = s;
+    $('strip').title = 'An arrow that points right goes to DRAM; an arrow that points left brings a block back from DRAM into the cache';
+  }
+
+  /* ---------- address field bar (table view) ---------- */
+  function renderFbar(d, H) {
+    var G = g(), row = d.row, q = function (v) { return row ? (H ? '?' : v) : DASH; };
+    var tipA = 'Changing the block size or the number of blocks moves the field boundaries, so the set index and tag change.';
+    var s = '<span class="cap" title="' + tipA + '">Address<b class="acc-in">' + (row ? hex(row.addr, 8) : DASH) + '</b></span><div class="fld" title="' + tipA + '">';
+    s += '<div class="tg"><span>Tag <b>' + q(row && hex(row.tag)) + '</b></span><small>bits 31:' + (32 - G.tb) + ' (' + G.tb + ' bits)</small></div>';
+    if (G.sb) s += '<div class="st"><span>Set index <b>' + q(row && row.set) + '</b></span><small>bits ' + (G.ob + G.sb - 1) + ':' + G.ob + '</small></div>';
+    s += '<div class="of" title="' + tipA + ' Accesses are whole words, so the lowest two offset bits are always 00."><span>Block offset <b>' + q(row && row.off) + '</b></span><small>bits ' + (G.ob - 1) + ':0' + (G.wbits ? DOT + 'word ' + q(row && row.word) : '') + '</small></div></div>';
+    s += '<span class="tkey"><span class="key"><span><i class="k-chg"></i>Changed</span><span><i class="k-hitw"></i>Hit</span>' + (G.sets > 1 ? '<span><i class="k-sel"></i>Selected set</span>' : '') + '</span><span class="vd" id="vdKey">V = valid bit' + (S.cfg.wb ? ', D = dirty bit' : '') + '</span></span>';
+    $('fbar').innerHTML = s;
+  }
+
+  /* ---------- cache table ---------- */
+  function replHead(type) { return { lrubit: 'LRU bit', lru: 'Last used: ways, newest first', fifo: 'Loaded: ways, oldest first', random: 'Random (picked at eviction)' }[type]; }
+  function replTxt(ri) {
+    var s, nx = ri.empty >= 0 ? 'next: empty Way ' + ri.empty : null;
+    if (ri.type === 'lrubit') return 'LRU bit = <b class="m">' + ri.bit + '</b>' + DOT + (nx || 'next victim: Way ' + ri.victim);
+    if (ri.type === 'random') return nx || 'next pick: Way ' + ri.victim;
+    s = ri.order.length ? '<b class="m">' + ri.order.join(' ') + '</b>' : DASH;
+    return s + DOT + (nx || 'next victim: Way ' + ri.victim);
+  }
+  function fold(count, isEmpty, keep) {
+    var out = [], i = 0, j;
+    if (count <= 16) { for (i = 0; i < count; i++) out.push({ i: i }); return out; }
+    while (i < count) {
+      if (isEmpty(i) && i !== keep) {
+        j = i; while (j + 1 < count && isEmpty(j + 1) && j + 1 !== keep) j++;
+        if (j - i >= 2) { out.push({ a: i, b: j }); i = j + 1; continue; }
+      }
+      out.push({ i: i }); i++;
+    }
+    return out;
+  }
+  function evNote(row) {
+    if (!row || row.evBase === null) return '';
+    return 'replaced block ' + rng(row.evBase) + (S.cfg.wb ? (row.evDirty ? ' (D = 1: written back)' : ' (D = 0: no write-back)') : '');
+  }
+  function renderTable(d, H) {
+    var cfg = S.cfg, G = g(), row = d.row, view = H ? d.before : d.after, upto = H ? d.k - 1 : d.k, wb = cfg.wb;
+    var sel = (H || !row) ? -1 : row.set, loaded = sel >= 0 && row.bread ? row.way : -1, hitw = sel >= 0 && row.kind === 'hit' ? row.way : -1;
+    var before = sel >= 0 ? C.setWays(cfg, d.before, sel) : null, s = '', nrows = 0, selRow = -1;
+    function tagCell(e, w, isSel) {
+      if (!e.v) return '<td class="m emp">' + DASH + '</td>';
+      var cls = 'm', extra = '';
+      if (isSel && w === loaded) { cls += ' chg'; extra = before[w].v ? 'tag was ' + hex(before[w].tag) : 'was empty'; if (G.ways === 1 || G.sets === 1) cls += ' cw'; }
+      else if (isSel && w === hitw) cls += ' hitw';
+      return '<td class="' + cls + '" title="Block ' + rng(e.base) + (extra ? ' (' + extra + ')' : '') + '">' + hex(e.tag) + (extra && (G.ways === 1 || G.sets === 1) ? ' <span class="was">(' + extra + ')</span>' : '') + '</td>';
+    }
+    function dCell(e, w, isSel) {
+      if (!wb) return '';
+      if (!e.v) return '<td class="m emp">' + DASH + '</td>';
+      var ch = isSel && before[w].v && w !== loaded && before[w].d !== e.d;
+      return '<td class="m' + (ch ? ' chg' : '') + '"' + (ch ? ' title="D was ' + before[w].d + '"' : '') + '>' + e.d + '</td>';
+    }
+    function blkCell(e, w, isSel, note) {
+      if (!e.v) return '<td class="l emp">empty</td>';
+      var lb = blockLabel(e.base, upto), cls = 'm l' + (isSel && w === loaded ? ' chg' : (isSel && w === hitw ? ' hitw' : ''));
+      return '<td class="' + cls + '"><span class="nw">' + rng(e.base) + (lb ? ' <span class="lb">' + esc(lb) + '</span>' : '') + '</span>' + (note ? ' <span class="was">' + note + '</span>' : '') + '</td>';
+    }
+    var dcol = wb ? '<th title="D = dirty bit: 1 when a store changed the block and DRAM does not have the new value yet">D</th>' : '', VT = 'title="V = valid bit: 1 when this place holds a block"';
+    if (G.ways === 1) {
+      s = '<colgroup><col style="width:8%"><col style="width:7%">' + (wb ? '<col style="width:7%">' : '') + '<col style="width:24%"><col></colgroup><thead><tr><th>Set</th><th ' + VT + '>V</th>' + dcol + '<th>Tag</th><th>Block held</th></tr></thead><tbody>';
+      fold(G.sets, function (i) { return !view.valid[i]; }, sel).forEach(function (it) {
+        if (it.a !== undefined) { s += '<tr><td class="gap" colspan="' + (wb ? 5 : 4) + '">sets ' + it.a + NDASH + it.b + ': empty (V = 0)</td></tr>'; nrows++; return; }
+        var e = C.setWays(cfg, view, it.i)[0], is = it.i === sel; if (is) selRow = nrows; nrows++;
+        s += '<tr' + (is ? ' class="sel"' : '') + '><td class="setn m">' + it.i + '</td><td class="m">' + e.v + '</td>' + dCell(e, 0, is) + tagCell(e, 0, is) + blkCell(e, 0, is, is ? evNote(row) : '') + '</tr>';
+      });
+    } else if (G.sets > 1) {
+      var withBlk = G.ways === 2, per = 1 + (wb ? 1 : 0) + 1 + (withBlk ? 1 : 0), w, ri0 = C.replInfo(cfg, view, 0);
+      var cw = G.ways === 2 ? [4, 4, 9, 18] : G.ways === 4 ? [3.4, 3.4, 10, 0] : [2.5, 2.5, 5.6, 0];
+      s = '<colgroup><col style="width:' + (G.ways === 8 ? 5 : 6) + '%">';
+      for (w = 0; w < G.ways; w++) s += '<col style="width:' + cw[0] + '%">' + (wb ? '<col style="width:' + cw[1] + '%">' : '') + '<col style="width:' + cw[2] + '%">' + (withBlk ? '<col style="width:' + cw[3] + '%">' : '');
+      s += '<col></colgroup><thead><tr><th rowspan="2">Set</th>';
+      for (w = 0; w < G.ways; w++) s += '<th class="wsep" colspan="' + per + '">Way ' + w + '</th>';
+      s += '<th class="wsep rph" rowspan="2">' + replHead(ri0.type) + '</th></tr><tr class="h2">';
+      for (w = 0; w < G.ways; w++) s += '<th class="wsep" ' + VT + '>V</th>' + dcol + '<th>Tag</th>' + (withBlk ? '<th>Block</th>' : '');
+      s += '</tr></thead><tbody>';
+      fold(G.sets, function (i) { var x; for (x = 0; x < G.ways; x++) if (view.valid[i * G.ways + x]) return false; return true; }, sel).forEach(function (it) {
+        if (it.a !== undefined) { s += '<tr><td class="gap" colspan="' + (2 + per * G.ways) + '">sets ' + it.a + NDASH + it.b + ': empty (V = 0)</td></tr>'; nrows++; return; }
+        var ways = C.setWays(cfg, view, it.i), is = it.i === sel, ri = C.replInfo(cfg, view, it.i), rt = replTxt(ri); if (is) selRow = nrows; nrows++;
+        s += '<tr' + (is ? ' class="sel"' : '') + '><td class="setn m">' + it.i + '</td>';
+        ways.forEach(function (e, x) { s += '<td class="m wsep">' + e.v + '</td>' + dCell(e, x, is) + tagCell(e, x, is) + (withBlk ? blkCell(e, x, is, '') : ''); });
+        var ch = is && rt !== replTxt(C.replInfo(cfg, d.before, it.i)), ev = is ? evNote(row) : '';
+        s += '<td class="rp l wsep' + (ch ? ' chg' : '') + '">' + rt + (ev ? '<br><span class="was">' + ev + '</span>' : '') + '</td></tr>';
+      });
+    } else {
+      var ri = C.replInfo(cfg, view, 0), ways = C.setWays(cfg, view, 0), oh = { lrubit: 'Last used (1 = newest)', lru: 'Last used (1 = newest)', fifo: 'Loaded (1 = oldest)', random: 'Random pick' }[ri.type];
+      s = '<colgroup><col style="width:8%"><col style="width:6%">' + (wb ? '<col style="width:6%">' : '') + '<col style="width:18%"><col><col style="width:26%"></colgroup><thead><tr><th>Way</th><th ' + VT + '>V</th>' + dcol + '<th>Tag</th><th>Block held</th><th>' + oh + '</th></tr></thead><tbody>';
+      if (row && !H) before = C.setWays(cfg, d.before, 0);
+      var isS = !!row && !H;
+      fold(G.ways, function (i) { return !view.valid[i]; }, ri.empty).forEach(function (it) {
+        if (it.a !== undefined) { s += '<tr><td class="gap" colspan="' + (wb ? 6 : 5) + '">ways ' + it.a + NDASH + it.b + ': empty (V = 0)</td></tr>'; nrows++; return; }
+        var e = ways[it.i], x = it.i, pos = ri.order.indexOf(x), ord = e.v && ri.type !== 'random' ? String(pos + 1) : DASH;
+        if (x === ri.victim) ord = (ord === DASH ? '' : ord + DOT) + (ri.empty >= 0 ? 'next block goes here' : (ri.type === 'random' ? 'next pick' : 'next victim'));
+        if (isS && (x === loaded || x === hitw)) selRow = nrows; nrows++;
+        s += '<tr><td class="setn m">' + x + '</td><td class="m">' + e.v + '</td>' + dCell(e, x, isS) + tagCell(e, x, isS) + blkCell(e, x, isS, isS && x === loaded ? evNote(row) : '') + '<td class="u">' + ord + '</td></tr>';
+      });
+    }
+    var box = $('tscroll');
+    box.innerHTML = '<table class="ct' + (nrows >= 13 ? '' : ' tall') + '" id="ct">' + s + '</tbody></table>';
+    if (box.scrollWidth > box.clientWidth + 1) $('ct').classList.add('wide');
+    if (selRow >= 0) {
+      var tr = box.querySelectorAll('tbody tr')[selRow], head = box.querySelector('thead');
+      if (tr) { var top = tr.offsetTop - head.offsetHeight, bot = tr.offsetTop + tr.offsetHeight; if (top < box.scrollTop) box.scrollTop = top; else if (bot > box.scrollTop + box.clientHeight) box.scrollTop = bot - box.clientHeight; }
+      /* a table that is wider than its panel scrolls sideways to the way that was used */
+      var cell = tr && tr.querySelector('.chg, .hitw');
+      if (cell && box.scrollWidth > box.clientWidth + 1) {
+        var bl = box.getBoundingClientRect().left, X = function (el) { return el.getBoundingClientRect().left - bl + box.scrollLeft; };
+        var setW = (box.querySelector('thead th') || { offsetWidth: 0 }).offsetWidth, cl = X(cell), cr = cl + cell.offsetWidth, want = box.scrollLeft;
+        if (cr > want + box.clientWidth) want = cr - box.clientWidth + 8;
+        if (cl < want + setW) want = Math.max(0, cl - setW - 60);
+        /* stop at the start of a way, so that no way is cut in half next to the Set column */
+        var starts = [].map.call(box.querySelectorAll('thead tr:first-child th.wsep'), function (th) { return X(th) - setW; }), k2;
+        for (k2 = 0; k2 < starts.length; k2++) if (starts[k2] >= want - 1 && starts[k2] <= cl - setW) { want = starts[k2]; break; }
+        box.scrollLeft = want;
+      }
+    }
+  }
+
+  /* ---------- lookup hardware ---------- */
+  function renderHw(d, H) {
+    var box = $('hwBox');
+    if (!d.row) {
+      box.innerHTML = '<p class="note" style="margin:auto;text-align:center;max-width:30rem;font-size:1rem">The lookup hardware is drawn for one access at a time: the address fields, the set that is read, the tag comparators, the hit lines and the path of the word to the CPU.<br><b>Press Next access.</b></p>';
+      S.eq = ''; S.eqNote = ''; $('hwEq').innerHTML = ''; return;
+    }
+    var w = box.clientWidth || 800, h = box.clientHeight || 330;
+    var r = HW.draw(S.cfg, d, { hide: H, aspect: w / Math.max(h, 120), label: 'access ' + d.k });
+    box.innerHTML = r.svg;
+    S.eq = r.eq; S.eqNote = r.note;
+    $('hwEq').innerHTML = r.eq + (r.note ? ' <span class="n2">' + DOT + esc(r.note) + '</span>' : '');
+  }
+
+  /* ---------- access list and trace ---------- */
+  function listRow(i) {
+    var a = S.acc[i], n = i + 1, cls = n === S.k ? 'cur' : (n > S.k ? 'fut' : 'past');
+    return '<div class="al ' + cls + '" data-i="' + n + '" title="Run to access ' + n + ': ' + a.op + ' ' + hex(a.addr) + (a.label ? '  # ' + esc(a.label) : '') + '"><button type="button" class="bp" data-bp="' + n + '" aria-pressed="' + (S.bps[n] ? 'true' : 'false') + '" aria-label="Breakpoint at access ' + n + '" title="Breakpoint: Play and Run to end stop here"></button><span class="n">' + n + '</span><span class="tx' + (n === S.k ? ' acc-in' : '') + '">' +
+      a.op + ' ' + (a.dec ? a.addr + ' <span class="hx">= ' + hex(a.addr) + '</span>' : hex(a.addr)) + (a.label ? ' <span class="lb">' + esc(a.label) + '</span>' : '') + '</span></div>';
+  }
+  var mctx = null;
+  function textW(t, font) { if (!mctx) mctx = document.createElement('canvas').getContext('2d'); mctx.font = font; return mctx.measureText(t).width; }
+  function dramLongest() { return S.cfg.wb ? 'write-back + read block' : (S.cfg.alloc ? 'read block + write word' : 'read block'); }
+  /* Trace columns: each one is at least as wide as its longest possible text for this list and this cache
+     (never for the results of the accesses, so the widths cannot give away a hidden answer).
+     If the row is too wide for the panel: first the evicted block is named by its start address only,
+     then the cells get less padding, and at last the trace scrolls sideways inside its panel. */
+  function traceCols() {
+    var G = g(), root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 13, head = $('trHead');
+    var fs = parseFloat(getComputedStyle(head).fontSize) || 12, ui = getComputedStyle(document.body).fontFamily, mono = getComputedStyle($('trScroll')).fontFamily;
+    var ch = textW('0000000000', '700 ' + fs + 'px ' + mono) / 10;
+    function U(t) { return textW(t, '800 ' + fs + 'px ' + ui); }
+    var hexLen = hex(S.maxAddr).length, accLen = S.maxOp + 1 + hexLen, kinds = ['CAPACITY MISS', 'CONFLICT MISS'];
+    if (!S.cfg.alloc) kinds.push(KIND.bypass);
+    var c = [{ t: '#', w: String(S.sim.n).length * ch, f: .4 }, { t: 'Access', w: accLen * ch, f: 1.2 }, { t: 'Tag', w: hex(S.maxAddr >>> (G.ob + G.sb)).length * ch, f: .8 }];
+    if (G.sets > 1) c.push({ t: 'Set', w: String(G.sets - 1).length * ch, f: .5 });
+    c.push({ t: 'Offset', w: 2 * ch, f: .5 });
+    if (G.ways > 1) c.push({ t: 'Way', w: String(G.ways - 1).length * ch, f: .5 });
+    c.push({ t: 'Result', w: Math.max.apply(null, kinds.map(U)) + 8, f: 1.6 });
+    var ev = { t: 'Replaced block', w: (2 * hexLen + 1) * ch, f: 1.3, ev: 1 }; c.push(ev);
+    c.push({ t: 'DRAM', w: U(dramLongest()), f: 1.8 });
+    var avail = $('trScroll').clientWidth || 600, sbar = $('trScroll').offsetWidth - $('trScroll').clientWidth - 2;
+    function total(pad) { return c.reduce(function (a, x) { x.min = Math.ceil(Math.max(x.w, U(x.t)) + pad); return a + x.min; }, 0); }
+    var padN = 2 * .25 * root + 3, padT = 2 * .1 * root + 3, tight = false, short = false, tot = total(padN);
+    if (tot > avail) { short = true; ev.w = (hexLen + 1) * ch; tot = total(padN); }
+    if (tot > avail) { tight = true; tot = total(padT); }
+    S.trShort = short;
+    $('trIn').classList.toggle('tight', tight); $('trIn').style.minWidth = tot > avail ? (tot + Math.max(0, sbar)) + 'px' : '';
+    head.style.paddingRight = Math.max(0, sbar) + 'px';
+    return c.map(function (x) { return [x.t, 'minmax(' + x.min + 'px,' + x.f + 'fr)']; });
+  }
+  function traceRow(i) {
+    var G = g(), n = i + 1, r = S.sim.rows[i], a = S.acc[i], H = hid() && n === S.k, cur = n === S.k, q = '<span class="r-q u">?</span>';
+    var s = '<div class="trRow' + (cur ? ' cur' : '') + '" style="grid-template-columns:' + S.tcols + '"><span>' + n + '</span><span' + (H ? ' class="acc-in"' : '') + '>' + accTxt(a) + '</span>';
+    if (H) { s += q; if (G.sets > 1) s += q; s += q; if (G.ways > 1) s += q; s += q + q + q; return s + '</div>'; }
+    s += '<span>' + hex(r.tag) + '</span>'; if (G.sets > 1) s += '<span>' + r.set + '</span>';
+    s += '<span>' + r.off + '</span>'; if (G.ways > 1) s += '<span>' + (r.way >= 0 ? r.way : DASH) + '</span>';
+    var dp = dramParts(r, false);
+    s += '<span class="u ' + RCLS[r.kind] + '">' + KIND[r.kind] + '</span><span' + (r.evBase !== null ? ' title="Replaced block ' + rng(r.evBase) + (S.cfg.wb ? (r.evDirty ? ' (D = 1: written back)' : ' (D = 0: no write-back)') : '') + '"' : '') + '>' + (r.evBase !== null ? (S.trShort ? hex(r.evBase) + '…' : rng(r.evBase)) : DASH) + '</span><span class="u">' + (dp.length ? dp.join(' + ') : DASH) + '</span>';
+    return s + '</div>';
+  }
+  var PLAIN = { cold: 'Cold miss (also called compulsory): the first access to this block; it was never in the cache.',
+    conf: 'Conflict miss: the block was in the cache before, but another block that maps to the same set replaced it; the cache as a whole is big enough for the blocks in use.',
+    cap: 'Capacity miss: the block was in the cache before, but the whole cache is too small for the blocks in use.' };
+  function renderKey() {
+    var k = '<span><i class="r-hit"></i>Hit</span><span title="' + PLAIN.cold + '"><i class="r-cold"></i>Cold (compulsory) miss</span><span title="' + PLAIN.conf + '"><i class="r-conf"></i>Conflict miss</span><span title="' + PLAIN.cap + '"><i class="r-cap"></i>Capacity miss</span>';
+    if (!S.cfg.alloc) k += '<span title="No-write-allocate: the store missed and the word went straight to DRAM"><i class="r-byp"></i>Store miss, not loaded</span>';
+    $('key').innerHTML = k;
+  }
+
+  /* ---------- sentences shared by the Now line and the This access tab ---------- */
+  /* no-write-allocate: a store miss that was not loaded does not make the block "seen" by the cache.
+     Returns the sentence that says so, when an earlier store to this block went straight to DRAM. */
+  function earlierBypass(row, long) {
+    if (S.cfg.alloc) return '';
+    var i, r, first = 0, cnt = 0;
+    for (i = 0; i < S.k - 1; i++) { r = S.sim.rows[i]; if (r.kind === 'bypass' && r.base === row.base) { cnt++; if (!first) first = i + 1; } }
+    if (!cnt) return '';
+    var which = cnt === 1 ? 'the store of access ' + first : 'the earlier stores (first: access ' + first + ')';
+    return long ? ' A store miss that is not loaded does not count: ' + which + ' wrote straight to DRAM and never put this block in the cache.'
+      : '; ' + which + ' went straight to DRAM and did not load it';
+  }
+  function whyMiss(row) {
+    var blk = 'lock ' + rng(row.base), extra = row.lruKeeps ? ' LRU would have kept this block.' : '', eb = earlierBypass(row, true);
+    if (row.kind === 'cold') return (eb ? 'B' + blk + ' was never loaded into the cache' : 'First access to b' + blk) + ': <b>COLD MISS</b> (compulsory).' + (eb || ' It was never in the cache.');
+    if (row.kind === 'conf') return 'B' + blk + ' was in the cache before, but another block that maps to the same set replaced it. The cache as a whole is big enough for the blocks in use: <b>CONFLICT MISS</b>.' + extra;
+    return 'B' + blk + ' was in the cache before, but the whole cache is too small for the blocks in use: <b>CAPACITY MISS</b>.' + extra;
+  }
+  function replAfterTxt(d) {
+    var G = g(), row = d.row; if (G.ways === 1 || row.way < 0) return '';
+    var ri = C.replInfo(S.cfg, d.after, row.set);
+    if (ri.type === 'lrubit') return 'The LRU bit now points to Way ' + ri.bit + '.';
+    if (ri.type === 'lru') return 'Way ' + row.way + ' is now the most recently used.';
+    if (ri.type === 'fifo') return row.kind === 'hit' ? 'A hit does not change the FIFO order.' : 'Way ' + row.way + ' is now the newest in the FIFO order.';
+    return '';
+  }
+  function placeTxt(row) {
+    var G = g(), dm = G.ways === 1, t = 'The block is loaded from DRAM into ' + (dm ? 'set ' + row.set : 'Way ' + row.way);
+    if (row.fill === 'empty') return t + (dm ? ', which was empty.' : ' (empty ways are filled first, lowest number first).');
+    var why = dm ? [] : [S.cfg.repl === 'LRU' ? 'the least recently used way' : S.cfg.repl === 'FIFO' ? 'the way loaded earliest' : 'the way Random picked'];
+    if (S.cfg.wb) why.push(row.evDirty ? 'D = 1: it is written back to DRAM first' : 'D = 0: no write-back');
+    return t + '. <b>It replaces block ' + rng(row.evBase) + '</b>' + (why.length ? ' (' + why.join('; ') + ')' : '') + '.';
+  }
+  function storeTxt(row) {
+    if (row.op !== 'store') return row.kind === 'hit' ? 'The word goes to the CPU.' : '';
+    var pre = row.kind === 'hit' ? 'The store writes the word in the cache' : 'Then the store writes the word in the cache';
+    return S.cfg.wb ? pre + ': D = 1, DRAM is not written.' : pre + ' and also in DRAM.';
+  }
+  function nowKind(row) {
+    var blk = rng(row.base), extra = row.lruKeeps ? ' LRU would have kept this block.' : '', eb = earlierBypass(row, false);
+    if (row.kind === 'cold') return eb ? '<b>COLD MISS</b> (block ' + blk + ' was never loaded into the cache' + eb + ').' : 'First access to block ' + blk + ': <b>COLD MISS</b>.';
+    if (row.kind === 'conf') return '<b>CONFLICT MISS</b>: block ' + blk + ' was here before, but another block of the same set replaced it.' + extra;
+    return '<b>CAPACITY MISS</b>: block ' + blk + ' was here before, but the whole cache is too small for the blocks in use.' + extra;
+  }
+  function nowPlace(row) {
+    var dm = g().ways === 1, t = (dm ? 'It goes into set ' + row.set : 'It goes into Way ' + row.way);
+    if (row.fill === 'empty') return t + (dm ? '.' : ' (the lowest empty way).');
+    var why = dm ? [] : [S.cfg.repl === 'LRU' ? 'least recently used' : S.cfg.repl === 'FIFO' ? 'loaded earliest' : 'picked by Random'];
+    if (S.cfg.wb) why.push(row.evDirty ? 'D = 1: written back first' : 'D = 0: no write-back');
+    return (dm ? '' : t + '. ') + '<b>It replaces block ' + rng(row.evBase) + '</b>' + (why.length ? ' (' + why.join('; ') + ')' : '') + '.';
+  }
+  function shortLabel(l) { return l.length > 16 ? l.slice(0, 15) + '…' : l; }
+  function renderNow(d, H) {
+    var el = $('now'), row = d.row, G = g(), s;
+    el.className = 'now' + (H ? ' q' : '');
+    if (!row) {
+      s = '<b class="lead">Access 0 of ' + N(S.sim.n) + ': before the first access.</b> The cache is empty (every V = 0). Press <b>Next access</b>, or click a line of the list to run to it.';
+    } else {
+      var a = S.acc[d.k - 1], head = '<b class="lead">Access ' + d.k + ': <span class="acc-in">' + accTxt(a) + (a.label ? ' (' + esc(shortLabel(a.label)) + ')' : '') + '</span>';
+      if (H) s = head + '.</b> Outputs are hidden. Work out the tag, the set index and the block offset. Predict: hit or miss, the kind of miss, ' + (G.ways > 1 ? 'the way, ' : '') + 'what is replaced and what DRAM does. Then press <b>Show answer</b>.';
+      else {
+        var dm = G.ways === 1, fa = G.sets === 1, tag = hex(row.tag);
+        s = head + (fa ? '' : ' ' + ARROW + ' set ' + row.set) + '.</b> ';
+        if (row.kind === 'hit') s += (dm ? 'Set ' + row.set : 'Way ' + row.way) + ' holds tag ' + tag + ' with V = 1: <b>HIT</b>. ' + storeTxt(row) + ' ' + replAfterTxt(d);
+        else {
+          var bw = C.setWays(S.cfg, d.before, row.set);
+          s += (dm ? (bw[0].v ? 'Set ' + row.set + ' holds tag ' + hex(bw[0].tag) + ', not ' + tag : 'Set ' + row.set + ' is empty (V = 0)') : (fa ? 'No valid way holds tag ' + tag : 'No valid way of set ' + row.set + ' holds tag ' + tag)) + (row.kind === 'bypass' ? ': ' : '. ');
+          if (row.kind === 'bypass') s += '<b>STORE MISS, not loaded</b>. No-write-allocate: the word is written straight to DRAM and the block is not loaded. The cache does not change.';
+          else s += nowKind(row) + ' ' + nowPlace(row) + (row.op === 'store' ? (S.cfg.wb ? ' The store then sets D = 1.' : ' The store then writes the word in the cache and in DRAM.') : '');
+        }
+      }
+    }
+    el.innerHTML = s; el.scrollTop = 0;
+  }
+
+  function soFar(k) { return k === 0 ? 'no access yet' : (k === 1 ? 'access 1 (so far)' : 'accesses 1' + NDASH + N(k) + ' (so far)'); }
+  /* ---------- counters ---------- */
+  function renderCounters(d, H) {
+    var c = S.sim.counters(d.k), q = function (v) { return H ? '?' : v; }, qc = H ? ' q' : '', miss = c.n - c.hit;
+    function r(l, v, t) { return '<tr' + (t ? ' title="' + t + '"' : '') + '><td>' + l + '</td><td class="v' + qc + '">' + q(typeof v === 'number' ? N(v) : v) + '</td></tr>'; }
+    var s = '<table class="kv"><tr><td>Accesses <small>(' + (H ? 'this one hidden' : plural(c.loads, 'load') + ', ' + plural(c.stores, 'store')) + ')</small></td><td class="v">' + N(d.k) + ' of ' + N(S.sim.n) + '</td></tr>';
+    s += r('Hits', c.hit) + r('Cold misses <small>(compulsory)</small>', c.cold, S.cfg.alloc ? PLAIN.cold : 'First time this block is loaded into the cache. A store miss that is not loaded does not load it, so a later access to the same block can still be a cold miss') + r('Conflict misses', c.conf, PLAIN.conf) + r('Capacity misses', c.cap, PLAIN.cap);
+    if (!S.cfg.alloc) s += r('Store misses, not loaded', c.bypass, 'No-write-allocate: the word went straight to DRAM');
+    s += r('Miss rate', C.missRateText(miss, c.n), 'Misses divided by accesses');
+    s += '<tr class="grp"><td colspan="2">DRAM</td></tr>' + r('Blocks read from DRAM', c.bread);
+    if (!S.cfg.wb || !S.cfg.alloc) s += r('Words written to DRAM', c.wwrite);
+    if (S.cfg.wb) s += r('Blocks written back', c.bback) + r('Dirty blocks still in cache', S.sim.dirtyLeft(d.k), 'Changed blocks that DRAM does not have yet');
+    $('counters').innerHTML = s + '</table>';
+    $('cntNote').textContent = soFar(d.k);
+  }
+
+  /* the exact test behind the miss types stays out of the main text: one line that opens on request */
+  function howLine() {
+    return '<div class="howW"><button type="button" class="how" data-how="1" aria-expanded="' + (S.how ? 'true' : 'false') + '" title="' + HOW + '">' + (S.how ? '&#9662;' : '&#9656;') + ' How is this decided?</button>' + (S.how ? '<div class="howT">' + HOW + '</div>' : '') + '</div>';
+  }
+  /* ---------- This access tab ---------- */
+  function renderAccess(d, H) {
+    var G = g(), cfg = S.cfg, row = d.row, s = '', dm = G.ways === 1, fa = G.sets === 1;
+    if (!row) {
+      var L = function (t) { return '<b class="lead">' + t + '</b> '; };
+      s = '<h3>Rules of this cache</h3><ul class="rules">';
+      s += '<li>' + L('Cache size:') + 'The cache has ' + plural(G.sets, 'set') + ' ' + TIMES + ' ' + plural(G.ways, 'way') + ', and each block holds ' + cfg.bsize + ' bytes. The address has a ' + G.tb + '-bit tag, ' + (G.sb ? 'a ' + G.sb + '-bit set index' : 'no set index') + ' and a ' + G.ob + '-bit block offset.</li>';
+      s += '<li>' + L('Accesses:') + 'Every access reads or writes one word (4 bytes) at an address that is a multiple of 4.</li>';
+      if (dm) s += '<li>' + L('Placement:') + 'Each block has only one place in the cache, so no replacement policy is needed.</li>';
+      else {
+        s += '<li>' + L('Empty ways:') + 'A new block goes into an empty way first, and the lowest way number is used first.</li>';
+        if (cfg.repl === 'LRU') s += '<li>' + L('LRU:') + 'When the set is full, the new block replaces the block in the least recently used way.' + (G.ways === 2 ? ' One LRU bit per set names that way. It starts at 0, and after every hit or load it points to the other way.' : '') + '</li>';
+        else if (cfg.repl === 'FIFO') s += '<li>' + L('FIFO:') + 'When the set is full, the new block replaces the block that was loaded earliest. A hit does not change this order.</li>';
+        else s += '<li>' + L('Random:') + 'When the set is full, a fixed random sequence picks the way that is replaced, so every run gives the same result.</li>';
+      }
+      s += cfg.wb ? '<li>' + L('Write-back:') + 'A store changes only the cache and sets the dirty bit (D = 1). A dirty block is written to DRAM only when it is replaced.</li>' : '<li>' + L('Write-through:') + 'Every store writes the word in the cache and also in DRAM. No dirty bit is needed.</li>';
+      s += cfg.alloc ? '<li>' + L('Write-allocate:') + 'On a store miss, the block is first loaded from DRAM into the cache, and then the store writes to it.</li>' : '<li>' + L('No-write-allocate:') + 'On a store miss, the word is written straight to DRAM. The block is not loaded and the cache does not change.</li>';
+      s += '<li>' + L('Miss types:') + 'Every miss has one of three types.<ul class="mt"><li><b>Cold miss</b> (also called compulsory): It is the first access to this block; the block was never in the cache.' + (cfg.alloc ? '' : ' A store miss that is not loaded does not load it, so a later access to that block can still be a cold miss.') + '</li>' +
+        '<li><b>Conflict miss:</b> The block was in the cache before, but another block that maps to the same set replaced it. The cache as a whole is big enough for the blocks in use.' + (fa ? ' A fully associative cache has only one set, so it has no conflict misses.' : '') + '</li>' +
+        '<li><b>Capacity miss:</b> The block was in the cache before, but the whole cache is too small for the blocks in use.</li></ul>' + howLine() + '</li></ul>';
+      $('paneAccess').innerHTML = s; return;
+    }
+    if (H) {
+      s = '<h3>Predict first</h3><ol class="rules"><li>Split the address into tag' + (G.sb ? ', set index' : '') + ' and block offset (the bit ranges are in the address bar).</li><li>Hit or miss? For a miss: cold, conflict or capacity?</li>' +
+        (dm ? '<li>Which block is replaced?' : '<li>Which way is used? Which block is replaced?') + (cfg.wb ? ' Is it written back?' : '') + '</li><li>What does DRAM do' + (dm ? '' : ', and how does the ' + REPL_NAME[cfg.repl] + ' state change') + '?</li></ol><p class="tip">The cache contents shown are the ones <b>before</b> this access. Press <b>Show answer</b> to check.</p>';
+      $('paneAccess').innerHTML = s; return;
+    }
+    var A = hex(row.addr), ob = G.ob, tag = hex(row.tag), m = C.lookupModel(cfg, d);
+    s += '<p class="step"><b class="t">Step 1' + DOT + 'Split the address</b><span class="m">';
+    s += 'offset = ' + A + ' &amp; ' + hex(cfg.bsize - 1) + ' = ' + row.off + (G.wbits ? ' (word ' + row.word + ')' : '') + '<br>';
+    if (G.sb) s += 'set = (' + A + ' &gt;&gt; ' + ob + ') &amp; ' + hex(G.sets - 1) + ' = ' + row.set + '<br>';
+    s += 'tag = ' + A + ' &gt;&gt; ' + (ob + G.sb) + ' = ' + tag + '</span></p>';
+    s += '<p class="step"><b class="t">Step 2' + DOT + 'Compare the tags' + (fa ? '' : ' in set ' + row.set) + '</b>';
+    var lines = [];
+    if (G.ways <= 8) m.ways.forEach(function (e, w) {
+      var who = dm ? 'Stored tag' : 'Way ' + w;
+      lines.push(e.v ? who + ': ' + hex(e.tag) + (e.cmp ? ' = ' + tag + ', match' : ' ≠ ' + tag + ', no match') : who + ': empty (V = 0), tag unknown');
+    });
+    else { var nv = m.ways.filter(function (e) { return e.v; }).length; lines.push(m.hit ? 'Way ' + m.hitWay + ' holds tag ' + tag + ' (all ' + G.ways + ' ways are compared)' : 'None of the ' + nv + ' valid ways holds tag ' + tag); }
+    s += '<span class="m">' + lines.join('<br>') + '</span></p>';
+    s += '<p class="step"><b class="t">Step 3' + DOT + 'Check the valid bit</b>';
+    if (m.hit) s += (dm ? 'Tag match and V = 1' : 'Way ' + m.hitWay + ': tag match and V = 1, so H' + m.hitWay + ' = 1') + ' ' + ARROW + ' HIT = 1';
+    else s += 'No ' + (dm ? 'tag match with V = 1' : 'way has a tag match with V = 1') + ' ' + ARROW + ' HIT = 0';
+    s += '</p><p class="step"><b class="t">Step 4' + DOT + 'Result</b><span class="chip ' + RCLS[row.kind] + '">' + KIND[row.kind] + (row.kind === 'cold' ? ' (compulsory)' : '') + '</span><br>';
+    if (row.kind === 'hit') s += storeTxt(row) + ' ' + replAfterTxt(d);
+    else if (row.kind === 'bypass') s += 'No-write-allocate: the word is written straight to DRAM. The block is not loaded; the cache does not change.';
+    else s += whyMiss(row) + '<br>' + placeTxt(row) + ' ' + storeTxt(row) + ' ' + replAfterTxt(d);
+    var dp = dramParts(row, true);
+    s += '<br><b class="lead">DRAM:</b> ' + (dp.length ? dp.join(', then ') : 'not used') + '</p>' + (row.kind === 'hit' || row.kind === 'bypass' ? '' : howLine());
+    $('paneAccess').innerHTML = s;
+  }
+
+  /* ---------- AMAT tab ---------- */
+  function amatInputs() { return { levels: S.amat.levels, own: S.amat.own, hit: $('aHit').value, pen: $('aPen').value, l2hit: $('aL2hit').value, l2mr: $('aL2mr').value, ownRate: $('aOwn').value }; }
+  function renderAmat(d, H) {
+    var c = S.sim.counters(d.k), miss = c.n - c.hit, inp = amatInputs(), r = C.amat(inp, miss, c.n), two = inp.levels === 2;
+    $('amatTitle').textContent = inp.own ? 'AMAT for your own L1 miss rate' : (d.k === 0 ? 'AMAT (no access yet)' : 'AMAT for ' + soFar(d.k));
+    seg($('segLevels'), [{ v: '1', n: '1 (L1 only)' }, { v: '2', n: '2 (L1 + L2)' }], String(inp.levels), 'lv');
+    seg($('segMr'), [{ v: 'run', n: 'From this run' }, { v: 'own', n: 'Enter my own' }], inp.own ? 'own' : 'run', 'mr');
+    $('aL2hitRow').hidden = !two; $('aL2mrRow').hidden = !two; $('aOwnRow').hidden = !inp.own;
+    var use = []; if (two) use.push('2 cache levels'); if (inp.own) use.push('my own miss rate');
+    advToggle('amatAdv', S.amatAdv || use.length > 0, use, '(two cache levels, my own miss rate)');
+    var map = { hit: 'aHit', pen: 'aPen', l2hit: 'aL2hit', l2mr: 'aL2mr', ownRate: 'aOwn' }, k, msgs = [];
+    for (k in map) { $(map[k]).classList.toggle('bad', !!(r.errors && r.errors[k])); if (r.errors && r.errors[k]) msgs.push('<div class="err">' + esc(r.errors[k]) + '</div>'); }
+    $('amatMsg').innerHTML = msgs.join('');
+    var s = '', t = r.text;
+    if (!r.ok) s = '<div class="work">AMAT = <b>' + DASH + '</b></div>';
+    else if (H && !inp.own) s = '<div class="work">Miss rate = ?<br>AMAT = <b>?</b></div><p class="tip">Hidden until you press Show answer.</p>';
+    else if (!r.mr) s = '<div class="work">Miss rate = ' + DASH + '<br>AMAT = <b>' + DASH + '</b></div><p class="tip">No access has run yet. Press Next access.</p>';
+    else {
+      /* every operand is shown exactly as typed (or as the exact fraction of this run), so each line is true arithmetic */
+      var mrT = inp.own ? t.mr : N(miss) + '/' + N(c.n), w = 'L1 miss rate = ' + (inp.own ? t.mr + ' (entered)' : C.missRateText(miss, c.n)) + '<br>';
+      if (two) w += 'L1 miss penalty = L2 hit time + L2 local miss rate ' + TIMES + ' DRAM miss penalty<br>&nbsp;= ' + t.l2hit + ' + ' + t.l2mr + ' ' + TIMES + ' ' + t.pen + ' = ' + t.l1pen + ' ' + C.cyc(t.l1pen) + '<br>';
+      w += 'AMAT = L1 hit time + L1 miss rate ' + TIMES + ' ' + (two ? 'L1 miss penalty' : 'miss penalty') + '<br>&nbsp;= ' + t.hit + ' + ' + mrT + ' ' + TIMES + ' ' + t.l1pen + ' ' + t.amatEq + ' <b id="amatVal">' + t.amat + ' cycles</b>';
+      s = '<div class="work">' + w + '</div><div class="work">No cache: every access takes the DRAM time, taken as the DRAM miss penalty (' + t.pen + ' ' + C.cyc(t.pen) + ').<br>Speedup = ' + t.pen + ' / ' + t.amat + (t.speedup ? ' ' + (t.amatEq === '=' ? t.speedupEq : '≈') + ' <b id="amatSp">' + t.speedup + TIMES + '</b>' : ' = ' + DASH + ' (AMAT is 0)') + '</div>';
+      if (two && !inp.own) s += '<p class="caution">Caution: this L1 miss rate comes from only ' + plural(c.n, 'access') + ', starting with an empty cache. Real miss rates are measured over millions of accesses and are far lower. For a realistic two-level result, choose <b>Enter my own</b>.</p>';
+    }
+    s += '<p class="tip">Loads and stores count alike. A miss costs one miss penalty' + (S.cfg.alloc ? '' : ' (also a store miss that is not loaded)') + '. DRAM writes are not timed.' + (two ? ' The simulation is always one cache above DRAM; 2 levels changes only this calculation. The L2 miss rate is local: of the accesses that reach L2, the fraction that also miss there.' : '') + '</p>';
+    $('amatOut').innerHTML = s;
+  }
+
+  /* ---------- Compare tab ---------- */
+  function compareData() {
+    var key = JSON.stringify([S.cfg.blocks, S.cfg.bsize, S.cfg.repl, S.cfg.alloc]);
+    if (S.cmp && S.cmpKey === key) return S.cmp;
+    var out = C.ORGS.map(function (w) {
+      if (C.orgReason(w, S.cfg.blocks)) return null;
+      function run(wb) { var sm = C.simulate({ ways: w, blocks: S.cfg.blocks, bsize: S.cfg.bsize, repl: S.cfg.repl, wb: wb, alloc: S.cfg.alloc }, S.acc); return { c: sm.counters(sm.n), dirty: sm.dirtyLeft(sm.n) }; }
+      return { wt: run(false), wb: run(true) };
+    });
+    S.cmpKey = key; S.cmp = out; return out;
+  }
+  function renderCompare() {
+    var el = $('paneCompare');
+    if (S.hide) { el.innerHTML = '<p class="tip"><b>?</b> The comparison covers the whole list, so it is hidden while Hide outputs is on.</p>'; return; }
+    var data = compareData(), n = S.sim.n, inp = amatInputs(), cur = C.ORGS.indexOf(S.cfg.ways), mine = S.cfg.wb ? 'wb' : 'wt', aOK = true;
+    var heads = ['Direct-<br>mapped', '2-way', '4-way', '8-way', 'Fully<br>associ-<br>ative'];
+    function G1(v) { return typeof v === 'number' ? N(v) : v; }
+    function rowOf(label, f, cls) {
+      return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td>' + data.map(function (x, i) { return '<td' + (i === cur ? ' class="cur"' : '') + (x ? '' : ' title="' + esc(C.orgReason(C.ORGS[i], S.cfg.blocks)) + '"') + '>' + (x ? G1(f(x, i)) : DASH) + '</td>'; }).join('') + '</tr>';
+    }
+    var s = '<p class="tip" style="margin:0 0 .25rem"><b>Whole list: all ' + plural(n, 'access') + '.</b> Same blocks, block size and policies (' + REPL_NAME[S.cfg.repl] + ', ' + (S.cfg.alloc ? 'write-allocate' : 'no-write-allocate') + ') in every column.</p>';
+    s += '<table class="cmp"><thead><tr><th></th>' + heads.map(function (h, i) { return '<th' + (i === cur ? ' class="cur"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
+    s += rowOf('Hits', function (x) { return x[mine].c.hit; });
+    s += rowOf('Cold misses', function (x) { return x[mine].c.cold; });
+    s += rowOf('Conflict misses', function (x) { return x[mine].c.conf; });
+    s += rowOf('Capacity misses', function (x) { return x[mine].c.cap; });
+    if (!S.cfg.alloc) s += rowOf('Store misses, not loaded', function (x) { return x[mine].c.bypass; });
+    s += rowOf('Miss rate', function (x) { var c = x[mine].c, big = c.n > 999; return '<span class="fr' + (big ? ' big' : '') + '">' + N(c.n - c.hit) + '/' + (big ? '<br>' : '') + N(c.n) + '</span><br><span class="eqs">=</span>' + C.fmtRate(C.rat(BigInt(c.n - c.hit), BigInt(c.n))); });
+    s += rowOf('AMAT (cycles)', function (x) { var c = x[mine].c, r = C.amat({ levels: inp.levels, own: false, hit: inp.hit, pen: inp.pen, l2hit: inp.l2hit, l2mr: inp.l2mr }, c.n - c.hit, c.n); if (!r.ok) { aOK = false; return DASH; } return r.text.amat; });
+    s += rowOf('Blocks read from DRAM', function (x) { return x[mine].c.bread; }, 'sep');
+    s += rowOf('Bytes written, write-through' + (mine === 'wt' ? ' (now)' : ''), function (x) { return x.wt.c.wwrite * 4; }, 'sep');
+    s += rowOf('Bytes written, write-back' + (mine === 'wb' ? ' (now)' : ''), function (x) { return x.wb.c.bback * S.cfg.bsize + x.wb.c.wwrite * 4; });
+    s += rowOf('Dirty blocks left, write-back', function (x) { return x.wb.dirty; });
+    s += '</tbody></table>';
+    var me = data[cur], note = '';
+    if (me && me.wb.c.bback * S.cfg.bsize + me.wb.c.wwrite * 4 > me.wt.c.wwrite * 4) note = ' Here write-back writes more bytes than write-through: it writes a whole ' + S.cfg.bsize + '-byte block even when only one word changed.';
+    s += '<p class="tip">Miss rate = misses / accesses = misses / ' + N(n) + '. AMAT uses the AMAT tab values (' + (inp.levels === 2 ? '2 levels' : '1 level') + ') with the miss rate of each column' + (aOK ? '' : '; fix the AMAT tab values to see it') + '. Write-through writes one word (4 B) per store. Write-back writes whole blocks; its dirty blocks are not written yet.' + note + '</p>';
+    el.innerHTML = s;
+  }
+
+  /* ---------- controls ---------- */
+  function renderControls() {
+    var H = hid(), n = S.sim.n, nx = $('btnNext');
+    nx.className = 'primary' + (H ? ' show' : ''); nx.innerHTML = H ? 'Show answer' : 'Next access &#9654;';
+    nx.disabled = !H && S.k >= n; $('btnPrev').disabled = S.k <= 0; $('btnReset').disabled = S.k === 0;
+    $('btnEnd').disabled = S.k >= n;
+    var pl = $('btnPlay'); pl.innerHTML = S.timer ? '&#10074;&#10074; Pause' : '&#9654; Play'; pl.disabled = !S.timer && (S.hide || S.k >= n);
+    pl.title = S.hide ? 'Play is off while Hide outputs is on' : 'Step automatically; stops at a breakpoint';
+    checkGo();
+  }
+  function checkGo() {
+    var v = $('goN').value.trim(), n = S.sim.n, ok = /^\d{1,6}$/.test(v) && +v >= 1 && +v <= n;
+    $('btnGo').disabled = !ok; $('goN').classList.toggle('bad', !!v && !ok);
+    $('goMsg').textContent = v && !ok ? (n === 1 ? 'Only access 1 exists' : 'Enter a whole number from 1 to ' + N(n)) : '';
+    return ok;
+  }
+
+  /* ---------- everything ---------- */
+  function layoutMode() {
+    var root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 13;
+    S.both = !S.focus && window.innerWidth >= 1100 && window.innerWidth / root >= 140;
+    document.documentElement.classList.toggle('both', S.both); document.documentElement.classList.toggle('focus', S.focus);
+  }
+  /* the Code box of the Accesses panel: static text of the list, so it is the same with outputs shown or hidden */
+  function renderCode() {
+    var box = $('codeBox'), on = !!S.code; box.hidden = !on;
+    var key = on ? S.code.join('\n') : ''; if (box.getAttribute('data-k') === key) return; box.setAttribute('data-k', key);
+    /* each line is split into its code part (dark blue, upright) and its comment part from "//" on (green, italic) */
+    $('codeTxt').innerHTML = on ? S.code.map(function (l) { var c = l.indexOf('//'), code = c < 0 ? l : l.slice(0, c), cm = c < 0 ? '' : l.slice(c);
+      return '<span class="cl">' + (code ? '<span class="cc">' + esc(code) + '</span>' : '') + (cm ? '<span class="cm">' + esc(cm) + '</span>' : '') + '</span>'; }).join('') : '';
+  }
+  function render() {
+    layoutMode();
+    var d = S.sim.detail(S.k), H = hid(), showT = S.both || S.view === 'table', showH = S.both || S.view === 'hw';
+    renderTop(); renderStrip(d, H); renderCode();
+    $('viewTable').hidden = !showT; $('viewHw').hidden = !showH;
+    $('tabTable').setAttribute('aria-selected', showT ? 'true' : 'false'); $('tabHw').setAttribute('aria-selected', showH ? 'true' : 'false');
+    var cap = '';
+    if (showT) cap = S.k === 0 ? 'Cache contents before the first access' : (H ? 'Cache contents before access ' + S.k + ' (outputs hidden)' : 'Cache contents after access ' + S.k);
+    $('vcap').textContent = cap; $('vcap').title = cap; $('vcap').className = 'vcap';
+    $('hwEq').hidden = !S.both;
+    if (showT) { renderFbar(d, H); renderTable(d, H); }
+    if (showH) renderHw(d, H);
+    if (showH && !showT) { $('vcap').innerHTML = S.eq; $('vcap').className = 'vcap eqc'; $('vcap').title = S.eqNote || ''; }
+    $('btnFocus').innerHTML = S.focus ? 'Exit focus' : '&#10530; Focus'; $('btnFocus').setAttribute('aria-pressed', S.focus ? 'true' : 'false');
+    var cols = traceCols(); S.tcols = cols.map(function (c) { return c[1]; }).join(' ');
+    $('trHead').style.gridTemplateColumns = S.tcols; $('trHead').innerHTML = cols.map(function (c) { return '<span>' + c[0] + '</span>'; }).join('');
+    renderKey();
+    traceV.set(S.k); if (S.k > 0) traceV.show(S.k - 1);
+    if (S.k === 0) traceV.win.innerHTML = '<div class="trEmpty">No access yet. Each access adds one row here.</div>';
+    listV.set(S.sim.n); if (S.k > 0) listV.show(S.k - 1); else { $('alist').scrollTop = 0; listV.paint(); }
+    renderControls(); renderNow(d, H); renderCounters(d, H);
+    ['access', 'compare', 'amat'].forEach(function (t) { var on = S.tab === t, id = t.charAt(0).toUpperCase() + t.slice(1); $('tab' + id).setAttribute('aria-selected', on ? 'true' : 'false'); $('pane' + id).hidden = !on; });
+    if (S.tab === 'access') renderAccess(d, H); else if (S.tab === 'compare') renderCompare(); else renderAmat(d, H);
+  }
+
+  /* ---------- editor ---------- */
+  var edTimer = null, lastParse = null;
+  function validateEditor() {
+    var text = $('code').value, p = C.parseList(text), msg = '', gut = '';
+    lastParse = p;
+    if (p.lines <= 3000) {
+      var bad = {}, accAt = {}, i; p.errors.forEach(function (e) { bad[e.line] = 1; }); p.acc.forEach(function (a, k) { accAt[a.line] = k + 1; });
+      for (i = 1; i <= p.lines; i++) gut += (bad[i] ? '<span class="bad">!</span>' : (accAt[i] ? accAt[i] : '')) + '\n';
+    }
+    $('gutter').innerHTML = gut; $('gutter').scrollTop = $('code').scrollTop;
+    if (p.nErrors) {
+      msg = p.errors.slice(0, 40).map(function (e) { return '<div class="err link" data-line="' + e.line + '" title="Click to go to this line"><b>Line ' + e.line + ':</b> ' + esc(e.msg) + '</div>'; }).join('');
+      if (p.nErrors > 40) msg += '<div class="err">and ' + C.group(p.nErrors - 40) + ' more lines with errors</div>';
+    }
+    if (p.tooMany || p.empty) msg += '<div class="err">' + esc(p.summary) + '</div>';
+    if (p.ok) {
+      var decs = p.acc.filter(function (a) { return a.dec; }).slice(0, 3).map(function (a) { return a.addr + ' = ' + hex(a.addr); });
+      msg = '<div class="okmsg">' + plural(p.acc.length, 'access') + ', no errors.' + (decs.length ? ' Decimal: ' + decs.join(', ') + (p.acc.filter(function (a) { return a.dec; }).length > 3 ? ', ...' : '') : '') + '</div>';
+    }
+    $('edMsg').innerHTML = msg; $('btnRun').disabled = !p.ok;
+    $('btnRun').title = p.ok ? 'Load this list and start before the first access' : 'Fix the list first';
+  }
+  function builderInput() { return { kind: $('bKind').value, op: $('bOp').value, a: $('bA').value, b: $('bB').value, c: $('bC').value, count: $('bN').value, passes: $('bP').value, stride: $('bS').value }; }
+  function validateBuilder() {
+    var p = builderInput(), three = p.kind === 'three', r = C.buildPattern(p), map = { a: 'bA', b: 'bB', c: 'bC', count: 'bN', passes: 'bP', stride: 'bS' }, k, msgs = [];
+    $('bBRow').hidden = !three; $('bCRow').hidden = !three; $('bOpRow').hidden = three;
+    for (k in map) { $(map[k]).classList.toggle('bad', !!r.errors[k]); if (r.errors[k]) msgs.push('<div class="err">' + esc(r.errors[k]) + '</div>'); }
+    if (r.summary) msgs.push('<div class="err">' + esc(r.summary) + '</div>');
+    if (r.ok) msgs.push('<div class="okmsg">Makes ' + plural(r.total, 'access') + '.</div>');
+    $('bMsg').innerHTML = msgs.join(''); $('btnBuild').disabled = !r.ok;
+    return r;
+  }
+  function openBuilder(on) { $('bBody').hidden = !on; $('bToggle').setAttribute('aria-expanded', on ? 'true' : 'false'); $('bArrow').innerHTML = on ? '&#9662;' : '&#9656;'; }
+  function openEditor(on) {
+    S.editing = on; $('editor').hidden = !on; $('listing').hidden = on; $('btnEdit').hidden = on;
+    if (on) { stopPlay(); $('code').value = S.text; validateEditor(); validateBuilder(); $('code').focus(); render(); } else render();
+  }
+
+  /* ---------- events ---------- */
+  function on(id, ev, f) { $(id).addEventListener(ev, f); }
+  function closeMenu() { $('polMenu').hidden = true; $('btnPol').setAttribute('aria-expanded', 'false'); }
+  function init() {
+    listV = new VList($('alist'), listRow); traceV = new VList($('trScroll'), traceRow);
+    $('footer').textContent = '© 2026 Bhargav Bhatkalkar' + DOT + 'v' + C.VERSION;
+    loadPreset(FIRST);
+    on('preset', 'change', function () { var v = +this.value; if (v >= 0) { loadPreset(v); if (S.editing) openEditor(false); else render(); } });
+    on('segOrg', 'click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; var w = b.getAttribute('data-org'); w = w === 'FA' ? 'FA' : +w;
+      setCfg('ways', w);
+    });
+    on('selBlocks', 'change', function () { setCfg('blocks', +this.value); });
+    on('selBsize', 'change', function () { setCfg('bsize', +this.value); });
+    on('btnPol', 'click', function () {
+      var m = $('polMenu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', m.hidden ? 'false' : 'true');
+      if (!m.hidden) { m.style.left = '0px'; var r = m.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0; if (r.right > vw - 6) dx = vw - 6 - r.right; if (r.left + dx < 6) dx = 6 - r.left; m.style.left = dx + 'px'; }
+    });
+    on('polMenu', 'click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'polAdvT') { if (!advPol().length) { S.polAdv = !S.polAdv; render(); } return; }
+      if (b.getAttribute('aria-disabled') === 'true') { S.msg = 'Not available: ' + b.title; render(); return; }
+      if (b.hasAttribute('data-repl')) setCfg('repl', b.getAttribute('data-repl'));
+      else if (b.hasAttribute('data-write')) setCfg('wb', b.getAttribute('data-write') === 'wb');
+      else if (b.hasAttribute('data-alloc')) setCfg('alloc', b.getAttribute('data-alloc') === 'alloc');
+    });
+    document.addEventListener('mousedown', function (e) { if (!$('polMenu').hidden && !e.target.closest('#polWrap')) closeMenu(); });
+    on('btnHide', 'click', function () { S.hide = !S.hide; if (S.hide) stopPlay(); S.revealed = true; render(); });
+    on('tabTable', 'click', function () { S.view = 'table'; render(); });
+    on('tabHw', 'click', function () { S.view = 'hw'; render(); });
+    on('btnFocus', 'click', function () { S.focus = !S.focus; render(); render(); });
+    ['Access', 'Compare', 'Amat'].forEach(function (t) { on('tab' + t, 'click', function () { S.tab = t.toLowerCase(); render(); }); });
+    on('btnNext', 'click', next); on('btnPrev', 'click', prev); on('btnPlay', 'click', play);
+    on('btnEnd', 'click', runToStop);
+    on('btnReset', 'click', function () { stopPlay(); goTo(0); });
+    on('speed', 'input', function () { if (S.timer) { stopPlay(); play(); } });
+    on('goN', 'input', checkGo);
+    on('goN', 'keydown', function (e) { if (e.key === 'Enter' && checkGo()) { stopPlay(); goTo(+this.value.trim()); } });
+    on('btnGo', 'click', function () { if (checkGo()) { stopPlay(); goTo(+$('goN').value.trim()); } });
+    on('alist', 'click', function (e) {
+      var bp = e.target.closest('.bp'), row = e.target.closest('.al');
+      if (bp) { var n = +bp.getAttribute('data-bp'); if (S.bps[n]) delete S.bps[n]; else S.bps[n] = 1; listV.paint(); return; }
+      if (row) { stopPlay(); goTo(+row.getAttribute('data-i')); }
+    });
+    on('btnEdit', 'click', function () { openEditor(true); });
+    on('btnCancel', 'click', function () { openEditor(false); });
+    on('code', 'input', function () { clearTimeout(edTimer); $('btnRun').disabled = true; edTimer = setTimeout(validateEditor, 120); });
+    on('code', 'scroll', function () { $('gutter').scrollTop = this.scrollTop; });
+    on('edMsg', 'click', function (e) {
+      var er = e.target.closest('.err.link'); if (!er) return;
+      var line = +er.getAttribute('data-line'), ta = $('code'), t = ta.value, pos = 0, i;
+      for (i = 1; i < line; i++) pos = t.indexOf('\n', pos) + 1;
+      var end = t.indexOf('\n', pos); if (end < 0) end = t.length;
+      ta.focus(); ta.setSelectionRange(pos, end);
+      ta.scrollTop = Math.max(0, (line - 3) * parseFloat(getComputedStyle(ta).lineHeight));
+    });
+    on('btnRun', 'click', function () {
+      clearTimeout(edTimer); validateEditor(); if (!lastParse.ok) return;
+      var text = $('code').value; S.preset = -1; PRESETS.forEach(function (p, i) { if (p.text === text) S.preset = i; });
+      /* the Code box: only for an example or for a list exactly as "Create access list" made it; any edit removes it */
+      S.code = S.preset >= 0 ? PRESETS[S.preset].code : (S.built && S.built.text === text ? S.built.code : null);
+      loadList(text, lastParse.acc); S.msg = ''; openEditor(false);
+    });
+    ['bKind', 'bOp', 'bA', 'bB', 'bC', 'bN', 'bP', 'bS'].forEach(function (id) { on(id, 'input', validateBuilder); on(id, 'change', validateBuilder); });
+    on('bToggle', 'click', function () { openBuilder($('bBody').hidden); });
+    on('btnBuild', 'click', function () { var r = validateBuilder(); if (!r.ok) return; S.built = { text: r.text, code: builderCode(builderInput(), r.text) }; $('code').value = r.text; clearTimeout(edTimer); validateEditor(); $('code').scrollTop = 0; });
+    on('amatAdvT', 'click', function () { if (S.amat.levels === 1 && !S.amat.own) { S.amatAdv = !S.amatAdv; render(); } });
+    on('paneAccess', 'click', function (e) { if (e.target.closest('[data-how]')) { S.how = !S.how; render(); } });
+    on('segLevels', 'click', function (e) { var b = e.target.closest('button'); if (b) { S.amat.levels = +b.getAttribute('data-lv'); render(); } });
+    on('segMr', 'click', function (e) { var b = e.target.closest('button'); if (b) { S.amat.own = b.getAttribute('data-mr') === 'own'; render(); } });
+    ['aHit', 'aPen', 'aL2hit', 'aL2mr', 'aOwn'].forEach(function (id) { on(id, 'input', function () { renderAmat(S.sim.detail(S.k), hid()); }); });
+    /* Keys. Space and Right arrow always mean Next access / Show answer and Left arrow means Previous,
+       also when a button has the focus (Enter presses the focused button). Text fields, menus, the
+       access-list editor and the open Policies menu keep their normal keys. */
+    var spaceOn = null;
+    function typing(t) {
+      var tag = t && t.tagName;
+      if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      return tag === 'INPUT' && t.type !== 'range';
+    }
+    document.addEventListener('keydown', function (e) {
+      var t = e.target, tag = t && t.tagName;
+      if (e.key === 'Escape') { if (!$('polMenu').hidden) { closeMenu(); $('btnPol').focus(); } else if (S.focus) { S.focus = false; render(); render(); } return; }
+      if (typing(t) || e.ctrlKey || e.metaKey || e.altKey || S.editing || !$('polMenu').hidden) return;
+      var range = tag === 'INPUT';
+      if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (tag === 'BUTTON') spaceOn = t; if (!e.repeat || tag !== 'BUTTON') { stopPlay(); next(); } }
+      else if (e.key === 'ArrowRight' && !range) { e.preventDefault(); stopPlay(); next(); }
+      else if (e.key === 'ArrowLeft' && !range) { e.preventDefault(); stopPlay(); prev(); }
+      else if ((e.key === 'r' || e.key === 'R') && !range) { stopPlay(); goTo(0); }
+    });
+    /* the Space key must not also press the button that has the focus */
+    document.addEventListener('keyup', function (e) {
+      if ((e.key === ' ' || e.key === 'Spacebar') && spaceOn) { e.preventDefault(); var b = spaceOn; setTimeout(function () { if (spaceOn === b) spaceOn = null; }, 0); }
+    }, true);
+    document.addEventListener('click', function (e) {
+      if (spaceOn && e.detail === 0 && e.target.closest && e.target.closest('button') === spaceOn) { e.preventDefault(); e.stopImmediatePropagation(); spaceOn = null; }
+    }, true);
+    var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 80); });
+    render(); render();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
+  }
+  /* small hooks used by the automated page tests */
+  window.CDS = { state: S, render: render, goTo: goTo, presets: PRESETS, order: ORDER, builderCode: builderCode, openBuilder: openBuilder,
+    load: function (text, cfg) {
+      var p = C.parseList(text), k; if (!p.ok) return false;
+      if (cfg) { var n = { ways: S.cfg.ways, blocks: S.cfg.blocks, bsize: S.cfg.bsize, repl: S.cfg.repl, wb: S.cfg.wb, alloc: S.cfg.alloc }; for (k in cfg) n[k] = cfg[k]; if (C.checkConfig(n)) return false; S.cfg = n; }
+      S.preset = -1; S.code = null; S.msg = ''; loadList(text, p.acc); render(); return true;
+    },
+    set: function (o) { var k; for (k in o) S[k] = o[k]; render(); render(); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
