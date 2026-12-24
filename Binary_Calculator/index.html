@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-    32-bit Binary Calculator - Version 2.0
+    32-bit Binary Calculator - Version 3.0
     Created by Bhargav Bhatkalkar
     (c) 2026 Bhargav Bhatkalkar. All rights reserved.
 -->
@@ -1723,7 +1723,7 @@
         </div>
     </section>
 
-    <div class="made-by"><span class="nw">© 2026 Bhargav Bhatkalkar &middot; v2</span></div>
+    <div class="made-by"><span class="nw">© 2026 Bhargav Bhatkalkar &middot; v3</span></div>
 
 </main>
 
@@ -1734,7 +1734,7 @@
         <p>All values are 32 bits, the same size as a MIPS register. HEX, DEC, OCT, and BIN always show the same value.</p>
 
         <h3>Choose the input base</h3>
-        <p>Tap HEX, DEC, OCT, or BIN, or tap a row in the display. The selected base key turns yellow. Only the digits of that base can be typed. The small word before the result (HEX, DEC, OCT, or BIN) shows the base of the number.</p>
+        <p>Tap HEX, DEC, OCT, or BIN, or tap a row in the display. The selected base key turns yellow. Only the digits of that base can be typed. The small word before the result (HEX, DEC, OCT, or BIN) shows the base of the number. In BIN, the result always shows complete groups of 4 bits, so 0s are added on the left when needed (for example, 0001 1001).</p>
         <p>To type a negative decimal number, type the number and press NEG. DEC signed accepts up to 2147483647. For larger decimal numbers, tap the DEC unsigned row (up to 4294967295).</p>
         <p>To get &minus;2147483648 (the most negative 32-bit value), type 80000000 in HEX, or tap the DEC unsigned row and type 2147483648.</p>
 
@@ -1804,7 +1804,7 @@
             <tr><td>Tab</td><td>Move between keys. Enter or Space presses the selected key. Type any shortcut key to go back to normal typing, where Enter is =.</td></tr>
         </table>
 
-        <p class="copy">&copy; 2026 Bhargav Bhatkalkar &middot; v2</p>
+        <p class="copy">&copy; 2026 Bhargav Bhatkalkar &middot; v3</p>
     </div>
 </div>
 
@@ -2379,6 +2379,7 @@ function render()
     }
     if (st.base === 2 && !shamtMode)
     {
+        text = text.padStart(Math.ceil(text.length / 4) * 4, "0");   // complete the leftmost group with 0s
         text = text.replace(/\B(?=(.{4})+$)/g, " ");     // group BIN digits by 4 from the right
     }
     $("mainTag").textContent = tag;
