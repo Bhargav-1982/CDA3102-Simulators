@@ -11,6 +11,7 @@ There is nothing to install. Open a link and start. Google Chrome is the preferr
 | Tool | Open it |
 |------|---------|
 | 32-bit Binary Calculator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Binary_Calculator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Binary_Calculator/Binary_Calculator_User_Guide.pdf) |
+| Digital Circuit Designer | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Digital_Circuit_Designer/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Digital_Circuit_Designer/Digital_Circuit_Designer_User_Guide.pdf) |
 | Single-Cycle MIPS Datapath Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Datapath_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Datapath_Simulator/Single_Cycle_MIPS_Datapath_Simulator_User_Guide.pdf) |
 | Single-Cycle MIPS Control Unit Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Control_Unit_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Single_Cycle_MIPS_Control_Unit_Simulator/Single_Cycle_MIPS_Control_Unit_Simulator_User_Guide.pdf) |
 | Five-Stage MIPS Pipeline Simulator | [Open](https://bhargav-1982.github.io/CDA3102-Simulators/Five_Stage_MIPS_Pipeline_Simulator/) · [User Guide (PDF)](https://bhargav-1982.github.io/CDA3102-Simulators/Five_Stage_MIPS_Pipeline_Simulator/Five_Stage_MIPS_Pipeline_Simulator_User_Guide.pdf) |
@@ -22,3 +23,5 @@ There is nothing to install. Open a link and start. Google Chrome is the preferr
 
 You are free to use these tools through their web links.
 Please do not copy, modify, or redistribute the code without permission.
+
+Digital Circuit Designer is based on CircuitVerse (MIT License). Its license files are in its folder.
