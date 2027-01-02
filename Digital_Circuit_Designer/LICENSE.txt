@@ -1,3 +1,5 @@
+Digital Circuit Designer, designed and developed by Bhargav Bhatkalkar.
+
 Digital Circuit Designer
 
 Digital Circuit Designer is based on CircuitVerse

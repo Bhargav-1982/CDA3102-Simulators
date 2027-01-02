@@ -24,4 +24,4 @@ There is nothing to install. Open a link and start. Google Chrome is the preferr
 You are free to use these tools through their web links.
 Please do not copy, modify, or redistribute the code without permission.
 
-Digital Circuit Designer is based on CircuitVerse (MIT License). Its license files are in its folder.
+Digital Circuit Designer is designed and developed by Bhargav Bhatkalkar. The open-source license notices are in its folder.
